@@ -15,7 +15,7 @@
 AI導讀：https://lushinshang.github.io/valley101-agent-war-panel/
 
 【長版】
-AI agent 再往上走一層，卡在哪裡？
+AI agent 的下一個瓶頸在哪？
 2026 年 10 月的矽谷101 年度大會 Alignment 2026 有一場 48 分鐘的圓桌，主持人 Howie Xu（Gen）拿這一題問四位做 agent 的人，得到四個不同的答案。
 ・雲端的苦工：CREAO 的 Peter Pang 說，要讓 agent 在雲端可靠又安全地跑，「有很多苦工要做」（03:53）；他認為執行環境、檔案系統、記憶系統都得從底層做起。
 ・本機的記憶體：Pokee AI 的 Bill Zhu 說，32GB 的 AI PC 上 Windows 會吃掉 16GB，剩下的要同時放模型、上下文和暫存。他也說「我認為在小模型上我們已經達到 Luna 的階段了」（38:34），這是他對自家模型的說法。

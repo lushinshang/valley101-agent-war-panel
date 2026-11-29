@@ -1,4 +1,4 @@
-# agent 卡在哪？矽谷101 圓桌上四個做 agent 的人，四個答案
+# AI agent 的下一個瓶頸：四個做 agent 的人，四個答案
 
 Norton Neo 頻道影片〈Neo Show @ Valley101 - Agent War: What's Really Holding AI Agents Back?〉（2026-10-10 錄於矽谷101 年度大會 Alignment 2026，2026-10-26 上傳，48:33）的導讀。主持人 Howie Xu（Gen）問台上四位做 AI agent 的人：agent 要再往上走一層，卡在哪裡？CREAO 的 Peter Pang、Pokee AI 的 Bill Zhu、Harvey 的 Joey Wang、Grok Bot 設計師 Peng Zheng 各給了一個不同的答案。導讀依主題整理四個人的理由，寫清楚每句話是誰說的、哪些是他們自家的數字，再集中列出八處台上說法與公開紀錄對不起來的地方。
 

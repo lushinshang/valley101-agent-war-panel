@@ -1,6 +1,6 @@
 ---
-title: agent 卡在哪？矽谷101 圓桌上四個做 agent 的人，四個答案
-subtitle: 矽谷101 Alignment 2026 圓桌 Agent War（Norton Neo 頻道，2026-10-26 上傳，48 分鐘）
+title: AI agent 的下一個瓶頸
+subtitle: 四個做 agent 的人，四個答案｜矽谷101 Alignment 2026 圓桌
 date: 2026-11-29
 description: 2026 年 10 月的矽谷101 年度大會上，主持人 Howie Xu 問台上四位做 agent 的人：agent 要再往上走一層，卡在哪裡？CREAO 的 Peter Pang 說是雲端的基礎設施，Pokee AI 的 Bill Zhu 說是本機的記憶體與算力，Harvey 的 Joey Wang 說是信任，Grok Bot 設計師 Peng Zheng 說瓶頸之一是人還在迴圈裡。本文整理四個人各自的理由，分清哪些是他們自家的數字，並附上台上說法與公開紀錄對不起來的地方。
 language: zh-Hant-TW
@@ -10,7 +10,7 @@ sources:
     url: https://www.youtube.com/watch?v=8Q1FQcOBTfY
 ---
 
-# agent 卡在哪？矽谷101 圓桌上四個做 agent 的人，四個答案
+# AI agent 的下一個瓶頸
 
 ![封面示意圖：四層淺色橫帶上，四個不同顏色的方塊各站一層，由一條細線串起。](images/hero-zh.svg)
 *本文製作的抽象示意圖，不是影片畫面。*
