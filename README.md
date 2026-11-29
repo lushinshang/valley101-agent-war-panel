@@ -17,7 +17,7 @@ Norton Neo 頻道影片〈Neo Show @ Valley101 - Agent War: What's Really Holdin
 - 查證：由 Claude 這一方查核（七個 Claude Sonnet agent 分頭查），統籌模型回到官方或一手頁面逐項複核；定稿後再由一個 Claude Sonnet agent 把文中每個外部連結重新打開核對。提案階段另用 codex 查過一輪，只當線索。
 - 分析透鏡（`ai-mentor-agents`，只借 AI agent 的分析角度）：Claude Sonnet。撰稿：Claude Opus 5.5。
 - 審稿：Claude Opus 5.5 審事實與歸屬，Claude Sonnet 審可讀性；Claude Opus 5.5 修稿並依總編輯準則潤稿、標示重點；一位 Claude Sonnet 終審。發布後再由 Claude Opus 5.5 依總編輯準則獨立潤稿一輪（只改讀感，時間戳、引言、連結與事實不變），並由 Claude Sonnet 逐處複核差異。
-- 圖：六組示意圖由 Claude Sonnet 以程式產生 SVG，都是本文對與談人說法的整理，不是影片畫面。
+- 圖：封面由 codex 的生圖模型繪製（含圖上文字；文字經統籌模型逐字核對，並由 agy 的 Gemini 3.8 Flash 讀圖比對相符），人物是示意、不代表與談人的長相；其餘五組示意圖由 Claude Sonnet 以程式產生 SVG。都是本文對與談人說法的整理，不是影片畫面。
 - 版面：沿用先前導讀的樣式與互動，依本篇調整。
 
 英文字幕是 YouTube 機器字幕，經 AI 依音訊校對，未經人工逐句校對，仍可能有誤；AI 聽音不等於人工對照原音。引言的中文是 AI 翻譯，不是與談人的原話。
@@ -30,7 +30,7 @@ Norton Neo 頻道影片〈Neo Show @ Valley101 - Agent War: What's Really Holdin
 | `index.html` | 導讀網頁（可直接用瀏覽器開啟；圖片在 `images/`；不依賴外部函式庫） |
 | `player.html` | 中英雙語字幕同步播放器（YouTube 嵌入，534 句，原影片的 14 個章節） |
 | `translation-zh.html` | 全文繁中譯本（非官方，依 YouTube 機器字幕並經 AI 聽音校對，AI 翻譯） |
-| `images/` | 封面（`hero-zh.svg`、`og-hero.jpg`）、四個答案各在哪一層、Peng 的三個階段、32GB 記憶體怎麼被分掉、只改一個職能對上整個公司一起改、信任怎麼一步步給（皆 SVG）；每張都有手機版 |
+| `images/` | 封面（`hero-16x9`、`hero-9x16`、`og-hero.jpg`，AI 生圖）；四個答案各在哪一層、Peng 的三個階段、32GB 記憶體怎麼被分掉、只改一個職能對上整個公司一起改、信任怎麼一步步給（皆 SVG）；每張都有手機版 |
 | `share_post.md` | 純文字分享文（200 字內短版與長版） |
 
 ## 原始來源
