@@ -16,7 +16,7 @@ Norton Neo 頻道影片〈Neo Show @ Valley101 - Agent War: What's Really Holdin
 - 逐句翻譯：agy 的 Gemini 3.8 Flash，五個 Claude Sonnet agent 逐章修詞，Claude Opus 5.5 統一審查（534 句）。
 - 查證：由 Claude 這一方查核（七個 Claude Sonnet agent 分頭查），統籌模型回到官方或一手頁面逐項複核；定稿後再由一個 Claude Sonnet agent 把文中每個外部連結重新打開核對。提案階段另用 codex 查過一輪，只當線索。
 - 分析透鏡（`ai-mentor-agents`，只借 AI agent 的分析角度）：Claude Sonnet。撰稿：Claude Opus 5.5。
-- 審稿：Claude Opus 5.5 審事實與歸屬，Claude Sonnet 審可讀性；Claude Opus 5.5 修稿並依總編輯準則潤稿、標示重點；一位 Claude Sonnet 終審。
+- 審稿：Claude Opus 5.5 審事實與歸屬，Claude Sonnet 審可讀性；Claude Opus 5.5 修稿並依總編輯準則潤稿、標示重點；一位 Claude Sonnet 終審。發布後再由 Claude Opus 5.5 依總編輯準則獨立潤稿一輪（只改讀感，時間戳、引言、連結與事實不變），並由 Claude Sonnet 逐處複核差異。
 - 圖：六組示意圖由 Claude Sonnet 以程式產生 SVG，都是本文對與談人說法的整理，不是影片畫面。
 - 版面：沿用先前導讀的樣式與互動，依本篇調整。
 
@@ -59,7 +59,7 @@ Norton Neo 頻道影片〈Neo Show @ Valley101 - Agent War: What's Really Holdin
 
 ## 狀態
 
-已發布（2026-11-29）。
+已發布（2026-11-29）；同日更新一次（總編輯潤稿）。
 
 - 導讀：https://lushinshang.github.io/valley101-agent-war-panel/
 - 播放器：https://lushinshang.github.io/valley101-agent-war-panel/player.html
