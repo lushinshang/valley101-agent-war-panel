@@ -248,6 +248,50 @@ p.action-status{margin:-2px 0 1.4em;font-size:13.5px;color:var(--muted)}
 /* 頁尾收束 */
 footer{margin-top:72px;padding:20px 0 0;border-top:2px solid var(--accent)}
 
+/* ===== 與談人顏色（取自封面四個對話框）：答案章節的色條與編號、目錄圓點、重點表人名、大字引言 ===== */
+[data-spk="peter"]{--spk:#2f5d8a;--spk-bg:#dde8f3}
+[data-spk="bill"]{--spk:#1f6f6b;--spk-bg:#dcefed}
+[data-spk="joey"]{--spk:#a04a5a;--spk-bg:#f4dfe2}
+[data-spk="peng"]{--spk:#7a4a7a;--spk-bg:#ecdfec}
+@media (prefers-color-scheme: dark){
+  [data-spk="peter"]{--spk:#8fb8e0;--spk-bg:#22303f}
+  [data-spk="bill"]{--spk:#7cc9c2;--spk-bg:#1f3331}
+  [data-spk="joey"]{--spk:#e59aa8;--spk-bg:#3a262a}
+  [data-spk="peng"]{--spk:#c9a0c9;--spk-bg:#33263a}
+}
+article h2[data-spk]{border-color:var(--spk)}
+article h2[data-spk]::before{color:var(--spk)}
+nav.toc a[data-spk]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--spk);margin-right:7px;vertical-align:1px;flex:0 0 auto}
+nav.toc a[data-spk][aria-current="location"]{background:var(--spk-bg);color:var(--spk)}
+.table-scroll tr[data-spk] td:first-child{color:var(--spk)}
+
+/* 大字引言：由腳本從正文裡的引言複製出來（文字與正文逐字相同），放在那一段之前 */
+figure.pullquote{margin:30px 0 26px;padding:6px 0 6px 22px;border-left:5px solid var(--spk,var(--accent))}
+figure.pullquote blockquote{margin:0;padding:0;border:0;background:none;font-size:clamp(1.3rem,1.05rem + 1.1vw,1.75rem);line-height:1.5;font-weight:800;color:var(--ink);text-wrap:balance}
+figure.pullquote blockquote::before{content:"「";color:var(--spk,var(--accent));margin-left:-.5em}
+figure.pullquote blockquote::after{content:"」";color:var(--spk,var(--accent))}
+figure.pullquote figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:left}
+figure.pullquote figcaption b{color:var(--spk,var(--accent-ink));font-weight:700}
+figure.pullquote figcaption::after{content:none}
+@media (max-width:640px){figure.pullquote{padding-left:16px;margin:24px 0 20px}}
+
+/* 重點表：桌面改成人物卡（原本表格寬過外層卡片，疊在卡片外） */
+@media (min-width:641px){
+  .summary-card .table-scroll.wide{margin-left:0;transform:none;width:auto;overflow:visible;border:0;background:transparent;margin-bottom:6px}
+  .summary-card .table-scroll table{display:block;min-width:0}
+  .summary-card .table-scroll thead{position:absolute;left:-9999px}
+  .summary-card .table-scroll tbody{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .summary-card .table-scroll tr{display:block;padding:14px 16px 12px;background:var(--surface);border:1px solid color-mix(in srgb,var(--card-line) 70%,transparent);border-top:4px solid var(--spk,var(--muted));border-radius:10px}
+  .summary-card .table-scroll tr:last-child{grid-column:1 / -1}
+  .summary-card .table-scroll td{display:block;padding:3px 0;border:0}
+  .summary-card .table-scroll td.nw{white-space:normal}
+  .summary-card .table-scroll td::before{content:attr(data-label) "：";font-weight:700;color:var(--muted);font-size:13px}
+  .summary-card .table-scroll td:first-child{font-size:17px;padding-bottom:7px;margin-bottom:6px;border-bottom:1px dashed var(--line)}
+  .summary-card .table-scroll td:first-child::before{display:none}
+}
+@media (max-width:640px){.table-scroll tr[data-spk]{border-left:4px solid var(--spk)}}
+@media print{figure.pullquote{display:none}}
+
 </style>
 </head>
 <body>
@@ -430,9 +474,10 @@ footer{margin-top:72px;padding:20px 0 0;border-top:2px solid var(--accent)}
     var y = window.scrollY;
     var max = Math.max(1, doc.scrollHeight - window.innerHeight);
     if(nav) nav.style.setProperty('--read-progress', Math.min(100, Math.max(0, y / max * 100)).toFixed(2) + '%');
-    var cur = -1;
+    /* 標題過了視窗高度四成就算進入那一節（原本要到離頂 140px，目錄會慢一拍） */
+    var cur = -1, spyLine = Math.max(140, window.innerHeight * 0.4);
     for(var i = 0; i < heads.length; i++){
-      if(heads[i] && heads[i].getBoundingClientRect().top <= 140) cur = i;
+      if(heads[i] && heads[i].getBoundingClientRect().top <= spyLine) cur = i;
     }
     setActive(cur);
     if(dock){
@@ -479,6 +524,58 @@ footer{margin-top:72px;padding:20px 0 0;border-top:2px solid var(--accent)}
         }
       });
       node.parentNode.replaceChild(frag, node);
+    });
+  })();
+
+  /* 2b. 與談人顏色：標題或人名裡出現名字的，標上 data-spk；樣式在 extra.css */
+  (function(){
+    var names = [['Peter', 'peter'], ['Bill', 'bill'], ['Joey', 'joey'], ['Peng', 'peng']];
+    function who(t){
+      var hit = names.filter(function(n){ return t.indexOf(n[0]) !== -1; });
+      return hit.length === 1 ? hit[0][1] : '';
+    }
+    heads.forEach(function(h, i){
+      if(!h) return;
+      var k = who(h.textContent);
+      if(k){ h.setAttribute('data-spk', k); links[i].setAttribute('data-spk', k); }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.table-scroll tbody tr'), function(tr){
+      var k = tr.cells[0] ? who(tr.cells[0].textContent) : '';
+      if(k) tr.setAttribute('data-spk', k);
+    });
+  })();
+
+  /* 2c. 大字引言：每位與談人一句，從正文那個時間戳前面的引號裡逐字複製，不另寫文字。
+     複本對輔助科技隱藏（原句就在下一段，帶可點的時間戳）。 */
+  (function(){
+    var picks = [
+      ['03:53', 'peter', 'Peter Pang（CREAO）'],
+      ['11:11', 'joey', 'Joey Wang（Harvey）'],
+      ['12:48', 'peng', 'Peng Zheng（Grok Bot）'],
+      ['38:34', 'bill', 'Bill Zhu（Pokee AI），他對自家模型的說法']
+    ];
+    var tsLinks = Array.prototype.slice.call(document.querySelectorAll('article p > a[href*="youtube.com/watch"]'));
+    picks.forEach(function(pk){
+      var a = tsLinks.filter(function(x){ return x.textContent.trim() === pk[0]; })[0];
+      if(!a) return;
+      var p = a.parentNode, before = '';
+      for(var n = p.firstChild; n && n !== a; n = n.nextSibling) before += n.textContent;
+      var e = before.lastIndexOf('」'), s = before.lastIndexOf('「', e);
+      if(s === -1 || e === -1 || before.length - e > 3) return;
+      var fig = document.createElement('figure');
+      fig.className = 'pullquote';
+      fig.setAttribute('data-spk', pk[1]);
+      fig.setAttribute('aria-hidden', 'true');
+      var bq = document.createElement('blockquote');
+      bq.textContent = before.slice(s + 1, e);
+      var cap = document.createElement('figcaption');
+      var b = document.createElement('b');
+      b.textContent = pk[2];
+      cap.appendChild(b);
+      cap.appendChild(document.createTextNode('｜' + pk[0] + '｜AI 中譯'));
+      fig.appendChild(bq);
+      fig.appendChild(cap);
+      p.parentNode.insertBefore(fig, p);
     });
   })();
 
