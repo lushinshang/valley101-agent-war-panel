@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">
+<title>Peng 的三個階段</title>
+<desc>依 Peng Zheng 的說法畫的三段式流程：第一階段，自己動手；第二階段，指揮一組 agent；第三階段，agent 長時間自主執行。三個框之間用箭頭連接，第二階段與第三階段之間畫了一道擋住的橫槓，標出卡住的地方：人一睡覺，bot 就停。框架與內容是 Peng 說的，箭頭與版面是本文的呈現。</desc>
+<rect width="960" height="540" fill="#f9f7f4" data-ignore="1"/>
+<rect x="40" y="22" width="250" height="51" rx="25.5" fill="#fffdfa" stroke="#5c6370" stroke-width="2"/>
+<circle cx="60" cy="47.5" r="5" fill="#b9772a"/>
+<text x="76" y="55.2" font-size="22" fill="#1f2430">Peng Zheng 的說法</text>
+<rect x="50" y="150" width="240" height="190" rx="16" fill="#ecdfec" stroke="#7a4a7a" stroke-width="2.5"/>
+<text x="170" y="202.4" font-size="24" fill="#1f2430" font-weight="700" text-anchor="middle">第一階段</text>
+<text x="170" y="281.1" font-size="26" fill="#1f2430" text-anchor="middle">自己動手</text>
+<rect x="360" y="150" width="240" height="190" rx="16" fill="#ecdfec" stroke="#7a4a7a" stroke-width="2.5"/>
+<text x="480" y="202.4" font-size="24" fill="#1f2430" font-weight="700" text-anchor="middle">第二階段</text>
+<text x="480" y="281.1" font-size="26" fill="#1f2430" text-anchor="middle">指揮一組 agent</text>
+<rect x="670" y="150" width="240" height="190" rx="16" fill="#7a4a7a" stroke="#7a4a7a" stroke-width="2.5"/>
+<text x="790" y="202.4" font-size="24" fill="#ffffff" font-weight="700" text-anchor="middle">第三階段</text>
+<text x="790" y="263.6" font-size="26" fill="#ffffff" text-anchor="middle"><tspan x="790" dy="0">agent 長時間</tspan><tspan x="790" dy="35">自主執行</tspan></text>
+<line x1="296.0" y1="245.0" x2="340.0" y2="245.0" stroke="#7a4a7a" stroke-width="4" stroke-linecap="round"/>
+<path d="M354.0 245.0 L340.0 253.0 L340.0 237.0 Z" fill="#7a4a7a"/>
+<line x1="606" y1="245" x2="628" y2="245" stroke="#7a4a7a" stroke-width="4" stroke-linecap="round"/>
+<line x1="640" y1="205" x2="640" y2="285" stroke="#b9772a" stroke-width="12" stroke-linecap="round"/>
+<line x1="652" y1="245" x2="664" y2="245" stroke="#7a4a7a" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/>
+<line x1="640" y1="296" x2="640" y2="392" stroke="#b9772a" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 8"/>
+<rect x="475" y="392" width="330" height="58" rx="29" fill="#f6e7cf" stroke="#b9772a" stroke-width="2.5"/>
+<text x="640" y="430.1" font-size="26" fill="#1f2430" font-weight="700" text-anchor="middle">人一睡覺，bot 就停</text>
+</svg>

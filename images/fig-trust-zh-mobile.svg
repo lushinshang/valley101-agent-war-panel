@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 840" width="540" height="840" role="img" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">
+<title>信任怎麼一步步給</title>
+<desc>依 Joey Wang 的說法畫的兩條線，兩者分開標示。上方是 Harvey 的客戶：先給一些文件、發現有用、放進更多資料並開更多權限，畫成由低到高的三階階梯。下方另一條是 Joey 舉的個人助理例子，不是 Harvey 客戶的做法：授權購買的金額由 5 美元、100 美元到 1,000 美元。階梯與刻度的畫法是本文整理。</desc>
+<rect width="540" height="840" fill="#f9f7f4" data-ignore="1"/>
+<rect x="24" y="20" width="250" height="51" rx="25.5" fill="#fffdfa" stroke="#5c6370" stroke-width="2"/>
+<circle cx="44" cy="45.5" r="5" fill="#b9772a"/>
+<text x="60" y="53.2" font-size="22" fill="#1f2430">Joey Wang 的說法</text>
+<text x="24" y="120" font-size="28" fill="#a04a5a" font-weight="700">Harvey 的客戶</text>
+<rect x="24" y="142" width="412" height="76" rx="12" fill="#f4dfe2" stroke="#a04a5a" stroke-width="2.5"/>
+<text x="230" y="189.1" font-size="26" fill="#1f2430" font-weight="700" text-anchor="middle">先給一些文件</text>
+<line x1="230.0" y1="222.0" x2="230.0" y2="244.0" stroke="#a04a5a" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M230.0 256.0 L223.0 244.0 L237.0 244.0 Z" fill="#a04a5a"/>
+<rect x="64" y="260" width="412" height="88" rx="12" fill="#f4dfe2" stroke="#a04a5a" stroke-width="2.5"/>
+<text x="270" y="313.1" font-size="26" fill="#1f2430" font-weight="700" text-anchor="middle">發現有用</text>
+<line x1="270.0" y1="352.0" x2="270.0" y2="374.0" stroke="#a04a5a" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M270.0 386.0 L263.0 374.0 L277.0 374.0 Z" fill="#a04a5a"/>
+<rect x="104" y="390" width="412" height="100" rx="12" fill="#f4dfe2" stroke="#a04a5a" stroke-width="2.5"/>
+<text x="310" y="449.1" font-size="26" fill="#1f2430" font-weight="700" text-anchor="middle">放進更多資料、開更多權限</text>
+<rect x="24" y="560" width="492" height="250" rx="16" fill="#f6e7cf" stroke="#b9772a" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="48" y="606" font-size="26" fill="#1f2430" font-weight="700"><tspan x="48" dy="0">個人助理的例子：</tspan><tspan x="48" dy="35">授權購買</tspan></text>
+<line x1="64" y1="700" x2="476" y2="700" stroke="#b9772a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="100" cy="700" r="13" fill="#b9772a" stroke="#f6e7cf" stroke-width="4"/>
+<text x="100" y="779.1" font-size="26" fill="#1f2430" font-weight="700" text-anchor="middle">5 美元</text>
+<circle cx="270" cy="700" r="20" fill="#b9772a" stroke="#f6e7cf" stroke-width="4"/>
+<text x="270" y="779.1" font-size="26" fill="#1f2430" font-weight="700" text-anchor="middle">100 美元</text>
+<circle cx="440" cy="700" r="28" fill="#b9772a" stroke="#f6e7cf" stroke-width="4"/>
+<text x="440" y="779.1" font-size="26" fill="#1f2430" font-weight="700" text-anchor="middle">1,000 美元</text>
+</svg>

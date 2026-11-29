@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f7b6c%27/%3E%3Cpath d=%27M12 46 26 30l8 8 18-22%27 stroke=%27white%27 stroke-width=%277%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<title>AI agent 卡在哪？Valley101 圓桌 Agent War（非官方繁中譯文）</title>
+<meta name="description" content="矽谷101 Alignment 2026 圓桌〈Agent War: Agents That Actually Do the Work〉的全文繁體中文譯文，採臺灣用語；非官方翻譯（AI 模型翻譯與審查），依 YouTube 機器字幕並經 AI 聽音校對。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="AI agent 卡在哪？Valley101 圓桌 Agent War（非官方繁中譯文）">
+<meta property="og:description" content="矽谷101 Alignment 2026 圓桌〈Agent War: Agents That Actually Do the Work〉的全文繁體中文譯文，採臺灣用語；非官方翻譯（AI 模型翻譯與審查），依 YouTube 機器字幕並經 AI 聽音校對。">
+<meta property="og:image" content="https://lushinshang.github.io/valley101-agent-war-panel/images/og-hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="抽象封面示意圖：四個不同顏色的方塊各在不同高度的一層上，一條細線把它們串起來。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI agent 卡在哪？Valley101 圓桌 Agent War（非官方繁中譯文）">
+<meta name="twitter:description" content="矽谷101 Alignment 2026 圓桌〈Agent War: Agents That Actually Do the Work〉的全文繁體中文譯文，採臺灣用語；非官方翻譯（AI 模型翻譯與審查），依 YouTube 機器字幕並經 AI 聽音校對。">
+<meta name="twitter:image" content="https://lushinshang.github.io/valley101-agent-war-panel/images/og-hero.jpg">
+<meta property="og:url" content="https://lushinshang.github.io/valley101-agent-war-panel/translation-zh.html">
+<style>
+:root{
+  --bg:#f9f7f4; --surface:#fffdf9; --ink:#1a1a1a; --muted:#5f5b54; --line:#e4dfd6;
+  --accent:#0f7b6c; --accent-ink:#0b5c51; --note:#f0ebe1; --code:#ece6d8; --link:#1f5f99;
+  --card:#fff6e8; --card-line:#e8c99a; --shadow:0 6px 24px rgba(40,30,10,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1b1a18; --surface:#26241f; --ink:#ece8de; --muted:#aaa497; --line:#3a3730;
+    --accent:#4fc1ad; --accent-ink:#7fd6c6; --note:#2f2c25; --code:#33302a; --link:#8fbde8;
+    --card:#2d2820; --card-line:#5b4a30; --shadow:0 6px 24px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#fff;padding:8px 14px;z-index:300}
+.skip:focus{left:8px;top:8px}
+nav.toc{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc ul{list-style:none;margin:0 auto;padding:0 16px;max-width:1120px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  white-space:nowrap;-webkit-overflow-scrolling:touch;min-height:52px;align-items:center}
+nav.toc ul::-webkit-scrollbar{display:none}
+nav.toc a{display:inline-block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;min-height:36px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--note);color:var(--ink)}
+a{color:var(--link);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.page{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+header.hero{padding:56px 0 8px;text-align:center}
+.eyebrow{margin:0 0 8px;color:var(--accent-ink);font-weight:700;letter-spacing:0;font-size:14px}
+h1{margin:0 auto 14px;max-width:820px;font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem);line-height:1.3;text-wrap:balance}
+.byline{margin:0 0 6px;color:var(--muted);font-size:14px}
+.video-link{margin:0 0 28px;font-size:14px}
+figure{margin:32px 0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:var(--ar-d,16/9);object-fit:contain;border-radius:12px;
+  box-shadow:var(--shadow);background:var(--surface);cursor:zoom-in}
+@media (max-width:640px){figure picture img{aspect-ratio:var(--ar-m,9/16)}}
+@media (max-width:640px){figure.hero-figure picture img{max-width:300px;margin:0 auto}}
+figure.hero-figure{max-width:720px;margin-left:auto;margin-right:auto}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+p.figcap{margin:-18px auto 1.4em;text-align:center;font-size:14px;color:var(--muted)}
+figcaption{margin:10px auto 0;max-width:720px;font-size:14px;line-height:1.55;color:var(--muted);text-align:center}
+article{max-width:720px;margin:0 auto}
+article figure.section-figure{margin-left:50%;transform:translateX(-50%);width:min(860px,calc(100vw - 32px))}
+h2{margin:56px 0 12px;font-size:1.55rem;line-height:1.4;scroll-margin-top:72px;text-wrap:balance;
+  border-left:5px solid var(--accent);padding-left:14px;margin-left:-19px}
+h3{margin:36px 0 8px;font-size:1.2rem;line-height:1.45}
+p{margin:0 0 1.1em}
+ul,ol{margin:0 0 1.2em;padding-left:1.4em}
+li{margin:.35em 0}
+strong{font-weight:700}
+code{background:var(--code);padding:.1em .4em;border-radius:5px;font:0.9em ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+section.summary-card{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:6px 22px 10px;margin:24px 0 8px;box-shadow:var(--shadow)}
+section.summary-card h2{margin:14px 0 8px;font-size:1.2rem;border-left:0;padding-left:0;margin-left:0}
+section.summary-card p{margin:0 0 .8em;font-size:16.5px}
+ol.takeaways{padding-left:1.6em}
+ol.takeaways li{margin:.8em 0;padding-left:.2em}
+ol.takeaways li::marker{color:var(--accent-ink);font-weight:700}
+ul.sources li{overflow-wrap:anywhere}
+aside.note{background:var(--note);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:0 0 1.6em;font-size:15px;color:var(--ink)}
+aside.note p,aside.note ul{margin:0 0 .6em}
+aside.note ul{padding-left:1.3em}
+figure.diagram{margin:28px 0}
+.mermaid-scroll{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;-webkit-overflow-scrolling:touch}
+.mermaid-scroll pre{margin:0;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;color:var(--ink)}
+.mermaid-scroll svg{display:block;margin:0 auto;height:auto;max-width:100%}
+.table-scroll{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.table-scroll table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;line-height:1.55}
+.table-scroll th,.table-scroll td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.table-scroll th{background:var(--note);font-weight:700}
+.table-scroll tr:last-child td{border-bottom:0}
+.table-scroll td.k{font-weight:600;white-space:nowrap}
+.table-scroll td.nw{white-space:nowrap}
+.table-scroll.wide{margin-left:50%;transform:translateX(-50%);width:min(1040px,calc(100vw - 32px))}
+@media (max-width:640px){.table-scroll.wide{margin-left:0;transform:none;width:auto}}
+@media (max-width:640px){
+  .table-scroll{overflow-x:visible}
+  .table-scroll table{min-width:0}
+  .table-scroll thead{position:absolute;left:-9999px}
+  .table-scroll tr,.table-scroll td{display:block}
+  .table-scroll tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .table-scroll tr:last-child{border-bottom:0}
+  .table-scroll td{padding:2px 0;border:0}
+  .table-scroll td.k{color:var(--accent-ink);white-space:normal}
+  .table-scroll td.nw{white-space:normal}
+  .table-scroll td::before{content:attr(data-label) "：";font-weight:700;color:var(--muted);font-size:13px}
+}
+
+p.lede{margin:0 auto 10px;max-width:760px;color:var(--muted);font-size:16px;line-height:1.65}
+footer{max-width:720px;margin:64px auto 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(20,18,14,.9);align-items:center;justify-content:center;padding:24px}
+.lightbox.is-open{display:flex}
+.lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
+.lightbox button{position:absolute;top:14px;right:14px;min-width:44px;min-height:44px;padding:8px 14px;border:0;border-radius:999px;
+  background:#fff;color:#222;font-size:15px;cursor:pointer}
+@media (max-width:760px){
+  h2{margin-left:0;border-left:0;padding-left:0;border-top:3px solid var(--accent);padding-top:10px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page{padding:0 16px 64px}
+  header.hero{padding-top:36px}
+  h2{font-size:1.35rem}
+  section.summary-card{padding:4px 16px 8px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<nav class="toc" aria-label="章節導覽"><ul><li><a href="#sec-1" title="章節 1：什麼卡住了 agent？（00:00）">1·00:00</a></li><li><a href="#sec-2" title="章節 2：Peter：harness 與基礎設施（02:35）">2·02:35</a></li><li><a href="#sec-3" title="章節 3：Bill：在本機跑 agent（05:51）">3·05:51</a></li><li><a href="#sec-4" title="章節 4：Joey：瓶頸是信任（08:25）">4·08:25</a></li><li><a href="#sec-5" title="章節 5：Peng：人還在迴圈裡（11:49）">5·11:49</a></li><li><a href="#sec-6" title="章節 6：Grok Bot 怎麼一個月做出來（15:55）">6·15:55</a></li><li><a href="#sec-7" title="章節 7：活在自己的產品裡（19:21）">7·19:21</a></li><li><a href="#sec-8" title="章節 8：變成 AI 原生公司（23:12）">8·23:12</a></li><li><a href="#sec-9" title="章節 9：隱私與本機 AI（29:52）">9·29:52</a></li><li><a href="#sec-10" title="章節 10：小模型追上來了（34:20）">10·34:20</a></li><li><a href="#sec-11" title="章節 11：前沿模型的報酬遞減（38:44）">11·38:44</a></li><li><a href="#sec-12" title="章節 12：第一性原理與砍功能（40:42）">12·40:42</a></li><li><a href="#sec-13" title="章節 13：信任怎麼改變介面（44:42）">13·44:42</a></li><li><a href="#sec-14" title="章節 14：收尾（45:44）">14·45:44</a></li></ul></nav>
+<div class="page">
+<header class="hero">
+<p class="eyebrow">全文譯本（非官方）</p>
+<h1>AI agent 卡在哪？Valley101 圓桌 Agent War（非官方繁中譯文）</h1>
+<p class="lede">Norton Neo 頻道，主持人 Howie Xu 與 Peter Pang、Bill Zhu、Joey Wang、Peng Zheng，2026-10-26 上傳，依 YouTube 機器字幕翻譯</p>
+<p class="byline">原影片：Norton Neo，2026-10-26 上傳　譯本整理：2026-11-29</p>
+</header>
+<main id="main"><article>
+<aside class="note"><p>本頁為非官方繁體中文翻譯，由 AI 模型翻譯（agy Gemini 3.8 Flash）、Claude Sonnet 逐章修詞、Claude Opus 5.5 統一審查，未經人工逐句校對。底稿是 YouTube 機器字幕，英文已由 AI 依音訊校對（agy Gemini 4 Hydrogen 聽完全片，主控模型逐筆裁決；只有一路 AI 聽音），但 AI 聽音不等於人工對照原音，可能有誤；少數聽不清的句子依語境意譯。這是一場圓桌論壇，台上有主持人與四位來賓，字幕沒有標示說話者。影片由 Norton Neo 頻道上傳，版權屬原權利人，僅供閱讀與研究；若有出入，以<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY" target="_blank" rel="noopener noreferrer">原影片</a>為準。</p></aside>
+<hr>
+<h2 id="sec-1">章節 1：什麼卡住了 agent？（00:00）</h2>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=0s" target="_blank" rel="noopener noreferrer">00:00</a> 人類應該如何與 AI 互動。ChatGPT 定錯了基調。過去，每位工程師每個月提 1 個 PR，但現在他們每天可以提 100 個 PR。他們就像是說：「天曉得 OpenAI 或 Anthropic 會不會拿它去訓練。」「別怪使用者，先怪你自己。」我們是要把人從工作中抽離，讓他們把工作委派出去嗎？歡迎來到 Neo Show，在這裡我們能認識許多正在打造全新 AI 產品的優秀人才。午安。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=30s" target="_blank" rel="noopener noreferrer">00:30</a> 現在下午時間有點晚了，所以我想找個理由，請大家為我們的與談人鼓掌，不過也許我不該這麼做。我昨晚問了主持人 Qian，著裝要求應該是什麼。Qian 的回答是什麼呢？矽谷酷男。矽谷酷男風格。我決定不告訴他們，但如果你們覺得他們是矽谷酷男，就請鼓掌。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=63s" target="_blank" rel="noopener noreferrer">01:03</a> 好，今天的主題正是 AI agent。依我看，今年算是 agent 的大爆發。我們大約從 2023 年就一直在討論 agent。ChatGPT 時刻發生在 2022 年，幾個月後，我記得是在 2023 年 3 月，第一個 agent 框架出現了。那就是 AutoGPT。但當你一拿到 AutoGPT 來看，就會說：「這簡直是一堆垃圾。這行不通。」</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=93s" target="_blank" rel="noopener noreferrer">01:33</a> 但在那時，AI 業界的人都在想：「嘿，這是個好點子。首先，agent 的定義到底是什麼？」能夠真正完成複雜任務的 AI，就像公司裡的數位員工或你的個人助理一樣。但問題一直都是，我們什麼時候才能擁有真正能運作的 agent？我想這大概就是為什麼會有這個標題：真正做事的 agent。你必須要做實事。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=124s" target="_blank" rel="noopener noreferrer">02:04</a> 所以，這場座談有點不一樣，我想我的與談人都非常緊張，因為他們不知道我會問什麼。[笑聲]我的第一個問題，我想藉這個機會讓你們也介紹一下自己在做什麼，以及 同時也藉此機會自我介紹：我們都知道 agent 已經出現了，對吧？在新聞上，bot、各種東西，對吧？但我們現在走到哪一步了？這項技術的邊界在哪裡？或者也許我應該換個方式問。</p>
+<h2 id="sec-2">章節 2：Peter：harness 與基礎設施（02:35）</h2>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=156s" target="_blank" rel="noopener noreferrer">02:36</a> agent 從現在開始演進的瓶頸是什麼？是資料嗎？是模型嗎？是 harness 層嗎？還是超越我們既有想法的某種東西？所以我會從我的與談人開始，一個接一個簡短自我介紹你們做什麼，但請回答這個問題。讓 agent 邁向下一階段的瓶頸是什麼？大家午安。我是 Peter，CREAO 的共同創辦人兼 CTO。在 CREAO，我們是 agent 基礎設施平台，協助企業與使用者建立、執行與管理 agent。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=194s" target="_blank" rel="noopener noreferrer">03:14</a> 我相信這個問題如果你問不同的人，會得到不同的答案。因為對 CREAO 來說，這正是我們所專注的 agent harness 層。我們相信在未來，harness 基礎設施是讓 agent 發揮重大作用的關鍵層，並在商業環境或個人助理中保持可靠 為什麼 harness 很難做？對，我認為是基礎設施，因為 harness 與基礎設施層高度相關。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=228s" target="_blank" rel="noopener noreferrer">03:48</a> 在基礎設施層方面，都跟我們現在有的一樣。為了讓 agent 能夠可靠且安全地在雲端執行，有很多苦工要做。許多人可能會認為雲端 agent 只不過是把例如 OpenClaw 或 Hermes 放進雲端的虛擬機器裡。但實際上，我認為為了讓 agent 在雲端服務中可靠運作，</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=260s" target="_blank" rel="noopener noreferrer">04:20</a> 周圍的所有東西、所有周邊基礎設施，都需要從底層開始打造。例如，runtime 如何運作？檔案系統如何運作？記憶系統如何運作？例如 Hermes 最初是為桌面或本機打造的。針對雲端 agent 環境，許多協定與底層基礎設施都需要從頭打造。我還是想追問一下。現在 AI 都在寫所有的程式碼了，對吧？</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=292s" target="_blank" rel="noopener noreferrer">04:52</a> 99% 的時間都是。只要給 AI 你的目標，harness 層就會被建出來了。你做的。為什麼會這麼複雜？所以，我們正在解決的難題是，當你把 agent 從在本機執行搬到雲端時，你需要什麼。如果你在本機上執行 agent，很多事情你不需要擔心。你不需要擔心其他人入侵你的機器。你不需要擔心該如何長久維護這台機器以保持其效能，以及 agent 上下文，如何管理 agent 上下文。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=326s" target="_blank" rel="noopener noreferrer">05:26</a> 因為對於那種本機任務，你真的是拿來當成工具使用。但在雲端環境中，有時你是用 agent 來經營自己的業務。所以你需要一個可靠的環境，也需要一種以雲端方式管理上下文的方法。所以我認為這有很大的不同。對，我認為這是個很好的回答。當然，在筆電或本機上執行 agent 也沒那麼容易，因為本機的容量不夠。</p>
+<h2 id="sec-3">章節 3：Bill：在本機跑 agent（05:51）</h2>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=356s" target="_blank" rel="noopener noreferrer">05:56</a> 我想接下來會有與談人討論這點，但我認為在雲端有它自己獨特的挑戰。謝謝你清楚闡述這點。接下來，我們的下一位與談人，Bill。好的。嗯。大家午安。現在時間滿晚了，但謝謝大家現在的專注。我是 Bill，Pokee AI 的創辦人兼 CEO。我們是一家模型公司，打造高效的 agent 式模型，專門能從私有雲一路執行到邊緣端和本機。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=387s" target="_blank" rel="noopener noreferrer">06:27</a> 我們最近發布了我們的 Pokee AI 模型，這是全球首款在所有這些層級都具備高效算力的 1,000 萬 token 上下文模型。如大家所見，而且就在最近，我們與 Qualcomm 展示了第一個真正能在 AI PC 上執行的模型，是個 300 多億參數的模型，而且真的有 消費級 PC？對，完全是消費級 AI PC。那麼，在本機電腦上執行 AI 或 AI agent 的挑戰是什麼？我們能不能先給……當然可以。有很多東西，對吧？大家都知道有 Nvidia GPU，它們速度很快，具有高記憶體吞吐量。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=422s" target="_blank" rel="noopener noreferrer">07:02</a> 這些 GPU 提供了非常高的算力。但當你真正在 AI PC 上執行時，因為現在記憶體非常昂貴，你的系統記憶體實際上被限制住了，你所有的系統背景程序，加上模型推論，全都擠在那小小的 32 GB RAM 裡。然後 Windows 會吃掉其中的 16、16 GB，所以你只剩下 16 GB。那麼，你要如何確保能在裡面容納這個模型？</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=452s" target="_blank" rel="noopener noreferrer">07:32</a> 擁有夠快的預填充速度，也就是模型讀入上下文的速度，並確保解碼速度夠快。確保輸出 token 的速度跟得上，並且還要保留 KV cache，對吧？所以在 Pokee 之前，在 AI PC 上能做到的極限基本上是在 300 億參數模型下，配備 32 GB 的 AI PC 最多只能獲得大約 16K token 上下文。現在有了 Pokee，你實際上可以獲得 200K token 上下文。不僅如此，光是在 AI PC 上，你就能獲得每秒超過 1,000 token 的預填充速度，以及每秒 20 token 的解碼速度。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=486s" target="_blank" rel="noopener noreferrer">08:06</a> 所以它的算力大約只是 Nvidia GPU 能提供的一小部分。現在，如果設想將 Pokee 的模型放在資料中心 GPU 上執行，相比標準且大小相近的模型，你大約可以獲得 5 倍的吞吐量。所以我們的終局基本上是，我們相信許多高效運算和許多 agent 任務完全可以在本機完成運算，範圍涵蓋</p>
+<h2 id="sec-4">章節 4：Joey：瓶頸是信任（08:25）</h2>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=511s" target="_blank" rel="noopener noreferrer">08:31</a> 最終會在手機上，然後是 PC、盒子、邊緣伺服器，而只有最複雜的任務才必須放在雲端。好的，我們稍後會談到我們要往哪裡走，但我想，Peter 和 Bill 其實已經說明了，在雲端、PC 和邊緣端執行 agent 都有挑戰。我想，Joey，你要跟我們簡單介紹一下你自己，也談談垂直領域 agent 會是什麼樣子，垂直領域 agent 的版圖是什麼？</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=546s" target="_blank" rel="noopener noreferrer">09:06</a> 大家好。我叫 Joey，我在 Harvey 工作了大約 3 年，之前在 Figma 工作，所以我是個具備產品設計思維的工程人員。我們在 Harvey 做的是把垂直領域 AI 帶進來，也就是給律師用的法律 AI。所以有兩件事是我真的覺得……在我們解決了所有可能的可靠性、延遲、基礎設施這類問題之後，下一步我們需要什麼，才能說服人們去使用它。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=577s" target="_blank" rel="noopener noreferrer">09:37</a> 我認為要讓所有人盡可能多用、盡快用上 AI 的兩個非常重要的關鍵，就是信任與耐心。所以我想說，Harvey 能拿到第一個客戶，不是因為 GPT 有多好，也不是因為也許當時有了 Claude。Harvey 上線第一位客戶的時候，它勉強才能運作。我認為信任其實就是客戶信任創始</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=607s" target="_blank" rel="noopener noreferrer">10:07</a> 團隊能想辦法一起用 AI 推進法律工作，包括 AI 無法真正理解、或也許無法解釋某些概念，或者文件太大的時候。還記得當時我們的上下文視窗只有 4K，你要怎麼把上百份法律文件塞進那 4K 的上下文裡？所以團隊得想出聰明的辦法來做到，客戶也信任團隊在當時真的能解決這個問題；從那時起我們經歷了很多不同的迭代，不同世代的 AI，從助手、copilot 到 agent，也許未來還有 agent 團隊，還有更多東西，對吧？</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=644s" target="_blank" rel="noopener noreferrer">10:44</a> 這就是你和客戶建立起來的信任，我認為很多事情歸結起來，客戶需要、想要的不只是能用的 AI，也要是他們願意把資料交給它的 AI。就像你有一個個人助理，你什麼都不給他，他就什麼都做不了。如果你開始信任它的隱私和能力，把你的 Gmail、你的銀行帳戶交給它——嗯，銀行帳戶先不要給。至少對我自己是這樣。但如果你一開始授權它購買 5 美元、100 美元、1,000 美元的東西，你就開始建立信任了。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=679s" target="_blank" rel="noopener noreferrer">11:19</a> 我們的客戶也是這樣開始與我們建立信任的：先提供一些文件，發現有價值，然後開始設定各種組織、隱私設定，並且明白我們不會看到他們的資料，不會拿他們的資料去訓練；這些年來他們開始信任，放進更多資料，有了所有這些存取權限，agent 就越來越強大。所以這是重要的一部分。所以我問過很多次這個問題：agent 的瓶頸是什麼？大多數人會說是上下文、harness，或是前沿模型表現得不夠好。</p>
+<h2 id="sec-5">章節 5：Peng：人還在迴圈裡（11:49）</h2>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=713s" target="_blank" rel="noopener noreferrer">11:53</a> 你是第一個說信任是瓶頸的人。這相當有趣。我晚點再回來談這個，還有怎麼建立更多信任。Peng 大家好，我是 Peng。我是 SpaceXAI 的設計師，在做 Grok Bot。對我來說，我想瓶頸之一是人依然在迴圈裡，因為我的看法是，就 agent 或 AI 的成熟度來說，我們大致有三個不同的階段。過去，我們自己手寫程式、寫文件、做設計。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=744s" target="_blank" rel="noopener noreferrer">12:24</a> 而現在，人們正在進入第二階段，由我們帶領一組 agent，或是編排你的 agent 來完成同樣的工作。我認為未來我們會走向第三階段，會有長時間執行的 agent。更能自我組織。用在更長的任務上。而今天要做到這件事，其實受限於你醒著的時間。當你去睡覺、當你在飛機上時，你的 bot 就停止運作了。所以在 Grok Bot，我們正在想，要怎麼推動人們從第二階段走向第三階段，方法是提供 bot 團隊這個概念，</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=780s" target="_blank" rel="noopener noreferrer">13:00</a> 或是你可以信任、可以委派任務的數位同事。與其在任務上來來回回，你會希望 bot、希望 agent 對結果負責。你會想給它一個目標，因為現在的 AI 執行起來非常、非常強，但是 它不太擅長設定目標、定義目的、創造願景，或是帶著好品味給出有意義的判斷。所以你是設計師。所以從這個角度來看，你要怎麼設計系統，讓人被放進來、變成人在迴圈裡，這大概就是你在談的嗎？</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=819s" target="_blank" rel="noopener noreferrer">13:39</a> 對，所以如果……能舉個例子說明你在產品設計上是怎麼取捨的嗎？對，如果你看現在大多數 AI agent 產品的 UI 範式，基本上都差不多。它有三個面板。左邊是聊天列表，中間是打開的主要對話，右邊是成果面板。這種 UI 對很多任務來說都很棒，但它有一個假設，就是你仍然坐在駕駛座上。你仍然是完成任務的主要使用者。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=851s" target="_blank" rel="noopener noreferrer">14:11</a> 所以它的設計，這個儀表板是讓你設定任務、評估結果，然後開始這個循環。所以我們的想法稍微有些不同。我們想在不知不覺中、隱性地推著人們多去想：我要怎麼把整件工作委派出去。推著人們去想，我們要怎麼建立一種思維：不是我對 agent 的每一個動作都微觀管理，而是讓它對最終結果、對整件工作負責。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=881s" target="_blank" rel="noopener noreferrer">14:41</a> 因此我們做了很多簡化事物的設計抉擇。例如在科技圈之外，AI 的採用率相當低，因為大多數人不在乎、也沒興趣了解我們發明的那些術語和行話。所以，要如何把概念的數量降到最低？像我媽媽從來不知道 SOUL.md 是什麼，那些工具呼叫對很多日常的知識工作者來說也都沒有意義。所以我們試著把這些都收起來或包裝起來，然後把事情縮到極少數的基本概念。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=912s" target="_blank" rel="noopener noreferrer">15:12</a> 也就是，要幫助人們完成工作，絕對必要的概念有哪些。所以你需要為 agent 設計某種能讓人有共鳴的身分或角色，因為我們與現實世界就是這樣互動的。你生病的時候，會打給你的醫生。你不知道醫療體系是怎麼運作的。你出車禍的時候，會打給你的保險業務員，對吧？你不需要知道保險在幕後是怎麼運作的。所以在現實世界裡，我們已經把很多責任抽象成這些角色，然後，</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=945s" target="_blank" rel="noopener noreferrer">15:45</a> 你從中取得靈感，用同樣的比喻，然後你去和 bot 對話，你可以為了不同任務、不同專案，把它們編排成不同的團隊，或者讓它們彼此交談。</p>
+<h2 id="sec-6">章節 6：Grok Bot 怎麼一個月做出來（15:55）</h2>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=957s" target="_blank" rel="noopener noreferrer">15:57</a> 所以，與其看一個個聊天會話或工具呼叫，或是看它走的每一步，我們想把人們推到更高的抽象層。我想這也更讓我有共鳴。我認為 ChatGPT 在某些方面是相當革命性的產品，但同時也定下了，在某些方面為人類該怎麼與 AI 互動定下了錯誤的基調，意思是，它不該只是問答。它其實不只是問答。其實，如果你必須等人類來提問，</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=991s" target="_blank" rel="noopener noreferrer">16:31</a> 在很多方面就已經太遲了，因為信不信由你，我們人類最缺乏的能力就是提問。那就這一點再多談一些。那麼，Grok Bot 設計師，現場有多少人用過 Grok Bot？好，有幾個人。有多少人用過 Muse？我猜有三分之一。那 Instinct 呢？好吧，你們住在矽谷。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1021s" target="_blank" rel="noopener noreferrer">17:01</a> 那這個 bot 呢？那其他任何 bot 呢？不管是 dots 還是……什麼？Genspark。好，你大概有投資它。[笑聲]當大家……一定有什麼盤算。開玩笑的。我想這其實……我還想再多聊幾件事。首先，Grok Bot，傳聞這東西是由大約兩個人，或者也許最多 3 到 5 個人，在 4 週內設計出來的。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1053s" target="_blank" rel="noopener noreferrer">17:33</a> 那是真的嗎？對，整個故事大概是這樣，它 它一開始是個內部原型，我們得到了非常強烈的 PMF，然後團隊差不多在 1 個月內就做完了。這告訴了我們什麼？因為 Grok Bot 是一個相當複雜的系統。我做軟體工程團隊做了將近 30 年。我看 Grok Bot 的時候，哇，以我的標準來看，你們有矽谷最頂尖的工程師。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1087s" target="_blank" rel="noopener noreferrer">18:07</a> 10 年前，大概需要數百人花上 2 年才能設計出來。但現在你說的是幾個人花 4 週，就做出首次上線。這告訴了我們什麼？對，我認為這同時發生在產品本身以及打造該產品的過程中。我們團隊裡有很多工程師、PM、設計師都極度熱衷於 agent。所以我們有……你用了多少個 agent 來設計它？大約是什麼數量級，是幾百個還是幾千個？在 Grok Bot 最初的設計中用了多少個 agent？</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1119s" target="_blank" rel="noopener noreferrer">18:39</a> 你能跟我們分享這個數字嗎？這非常難量化，因為有很多雲端 agent 會話。但就我個人的做法來說，Grok Bot 大約有 5% 的設計是我手動完成的。我會定義關鍵畫面和整個系統，然後讓 agent 把它擴展，完成每一個畫面。對我來說，工作流程裡的改變是，我不再手動做每一個畫面，而是站在更高的層次思考：什麼才是正確的範式？</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1153s" target="_blank" rel="noopener noreferrer">19:13</a> 原子層級的 token 和元件是什麼，它們怎麼組成模式，這些模式的規則又是什麼？間距規則、顏色規則、字體排印這些又是什麼？</p>
+<h2 id="sec-7">章節 7：活在自己的產品裡（19:21）</h2>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1163s" target="_blank" rel="noopener noreferrer">19:23</a> 一旦我大致把這些都總結出來，再和 agent 一起把規則定好，要從 1 擴展到 10 就會容易非常多。好。我想我稍後會再回頭問你另一個問題，因為 Grok Bot，我們有 Musk 的公司。我很想聽你分享最大的收穫是什麼。所以先給你一點提示。其他與談人可沒有提前知道問題的這項特權。讓我先轉向 Joey 一下，然後再回到你這邊。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1194s" target="_blank" rel="noopener noreferrer">19:54</a> 你其實說過信任是 agent 的瓶頸，對吧？也是我們推進 agent 演進的瓶頸。我想我之前和你簡短聊過時，你提到你想……你認為做 agent 最好的方式就是活在 agent 裡。你能不能為我們的聽眾說明或解釋一下，那是什麼意思，以及你為什麼這麼說？我先同意 Peter 的看法，就是你應該開始更多把事情委派給我們的 agent 去做。同樣地，當我們在做 Harvey 的最初版本時，Harvey 的人大多是律師背景，或者也許有法律背景。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1232s" target="_blank" rel="noopener noreferrer">20:32</a> 但隨著時間過去，團隊壯大，我們公司裡有法律背景的人大概就少很多了。問題就變成沒有人懂這個產品。懂法律的人忙著做各種法律培訓。他們並沒有真的自己去用 agent、用這個產品。而工程師其實不太知道怎麼用這個法律產品。所以有 bug 的時候，你自己體驗不到，要等到也許警報響了，或是客戶開始回報。即使如此，你還是不知道該怎麼回應，或者也許該怎麼除錯，因為我們是非常以隱私為優先的公司，我們不記錄任何客戶資訊。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1268s" target="_blank" rel="noopener noreferrer">21:08</a> 所以我們真的很難弄清楚，因為他們只跟我們說壞掉了，對吧？所以很難說清楚到底發生了什麼事。但是一旦你開始使用自己的產品，就像在這種情況下，我們嘗試使用 Harvey 來做更多工作，即使它是法律產品。你可以想像，你不會想把法律產品拿來做日常工作，但即使只是連接你的 Gmail，連接你的 Slack，試著做摘要，並試著讓它提示你去做一些主動的工作，大家就開始發現有易用性、可靠度、延遲的問題。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1300s" target="_blank" rel="noopener noreferrer">21:40</a> 因此即使只使用該應用程式很小的一部分，你也會開始理解大家日常所經歷的是什麼。這就是我說要活在產品裡的意思。而今年，我開始在公司內部打造 agent，試著把模型所有的 harness 收集起來，並且可能也試著把開源模型用在任何內部生產力上，例如寫程式、設計、產品管理，甚至是資料方面的問題。所以當我意識到我們可以開始打造自己的內部 agent，我們就了解了怎麼專門為我們自己設計記憶架構，</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1335s" target="_blank" rel="noopener noreferrer">22:15</a> 這有助於理解該怎麼為客戶設計，因為我們也有非常類似的組織架構，團隊與團隊之間並不是 100% 透明。你仍然需要有以團隊為基礎的東西，對吧？有時則是以專案為基礎，而且你也需要某種方式，多少把 agent 往前推。所以這些是我們在使用其他 agent 時體驗到的範式轉移。但如果你沒有自己打造它，如果你沒有活在自己這邊，也就是活在你自己的 agent 裡，你就不會真的知道怎麼為客戶把它做對。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1369s" target="_blank" rel="noopener noreferrer">22:49</a> 所以我們開始把那個內部 agent 整合到我們的 Harvey 產品中，並嘗試找出如何將 Harvey 用於更多常規工作，因為我們算是 Harvey 客戶群中極端案例的一種。這也表示過去有很多各式各樣的極端 Harvey 客戶，沒辦法把 Harvey 用得很好、依自己的需求去客製化。現在我們了解他們的痛點，所以我們實際上可以用自己的資料去除錯 log、查看 trace，這樣做起來容易多了。</p>
+<h2 id="sec-8">章節 8：變成 AI 原生公司（23:12）</h2>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1398s" target="_blank" rel="noopener noreferrer">23:18</a> 所以把你自己的產品都試過一遍，別怪使用者，先怪你自己。這不只是在自己的產品上 dogfooding，也是在架構上 dogfooding，在 agent 的世界裡 dogfooding，對吧？我想針對這一點向 Peter 提一個後續問題。你做的很多事其實是幫其他公司打造 agent、提供 harness 層，或是你們正在建置的任何基礎設施。Joey 剛剛分享了他們是怎麼某種程度上親身經歷這些，並克服這些挑戰的。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1430s" target="_blank" rel="noopener noreferrer">23:50</a> 你能不能跟我們分享，你的一些客戶或委託人，不管是誰，他們的日子是怎麼過的，也分享你是怎麼幫助他們的？就從你所見所聞中給我們一些現實世界的例子。好，我想我會舉一個我自己最熟悉的例子，CREAO 同樣也是我們所打造的 harness 的使用者。所以這證實了 Joey 說的，你自己也算是活在 agent 裡。所以我認為我們學到的教訓之一，</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1465s" target="_blank" rel="noopener noreferrer">24:25</a> 在我們自己開發 harness 的過程中就是，agent 時代還是會到來，但很多人試著在團隊的某些職能中導入它。例如許多人為工程師提供 AI 寫程式工具，大幅提升他們的表現。所以現在舉例來說，過去每位工程師每個月提 1 個 PR，現在他們每天能提 10 到 100 個 PR。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1497s" target="_blank" rel="noopener noreferrer">24:57</a> 但對我們來說，我們學到的教訓是，如果我們想把一家公司轉型為導入 AI 與 agent 的 AI 原生公司，你不能只改變團隊的一個職能。你必須改變團隊，從頭把整個團隊重建起來。例如，我想 Peng 剛才描述他作為設計師的工作方式，就是一個 AI 原生設計師在這個領域如何工作的非常好的範例，而且在這個過程中非常寶貴。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1534s" target="_blank" rel="noopener noreferrer">25:34</a> 因為如果你只提升工程團隊的表現，那麼瓶頸就會出在 PM 團隊、出在設計師團隊。那你大概只能把公司的表現提升 10%、20%。但如果你能將公司整體改變，讓團隊的所有職能都導入 AI，並讓他們以 AI 原生的思維方式去思考，那麼所有事情複合在一起，你在開發產品時就能達到 10 倍、100 倍的效率。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1570s" target="_blank" rel="noopener noreferrer">26:10</a> 所以我想這正是我們從 CREAO 學到的教訓。所以你必須從頂層思考，而且必須思考我如何能從根本轉型這家公司來重建架構，去重建工程團隊、PM 團隊、設計師團隊，以 AI 優先。所以有趣的是，如果你採用 AI 原生的方式，對比事後外掛 AI 的方式，你得到的價值其實是白天和黑夜的差別，對吧？</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1600s" target="_blank" rel="noopener noreferrer">26:40</a> 從 20% 的增量價值，到 10 倍、100 倍的差異。現場幾乎每個人都想說：「沒錯，讓我們走 AI 原生的路線吧。你能得到 10 倍、100 倍。」但在現實中這並不容易，對吧？如果你從零開始，如果你明天創立一家公司，要採用 AI 原生方式會容易得多。如果你有 100 或 1,000 個人，至少在一夕之間要改變文化與流程幾乎是不可能的。你能不能……你能不能分享一個訣竅，或者……因為你正在盡可能幫助公司走上 AI 原生之路。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1635s" target="_blank" rel="noopener noreferrer">27:15</a> 你能不能分享一個訣竅，無論是你觀察到的，還是你實際指導客戶去做的，好讓我們其他人能獲得啟發，能夠以切合實際的方式進行 AI 原生轉型。是的。我想如果你在 1 年前問這個問題，我會說最大的阻礙是人們的思維。因為很多公司、公司裡的很多人都不相信 AI 優先。因為 agent、AI 的智慧水準當時還沒達到那個程度。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1669s" target="_blank" rel="noopener noreferrer">27:49</a> 但事情變化得非常快，像是今年初，我認為從 Opus 4.5 開始，基礎模型的能力就有了顯著的改變。過去很多你做不到的事，現在都變得做得到了。所以，那次模型改變只是一次發布。但事情在一週之內就變了。但如果你想改變人們的思維，需要花上幾個月的時間才能達成共識。但我想這個領域裡的許多其他競爭對手，特別是我們這些科技公司，他們的創辦人可能比你更清楚這一點。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1708s" target="_blank" rel="noopener noreferrer">28:28</a> 所以他們完成轉型的速度會比你的公司快得多。於是你會看到你和競爭對手之間出現 10 倍、100 倍的效能差距與開發品質差距。所以我想在 1 年前，主要的瓶頸是思維。而且我想現在很多人都已經意識到 AI 非常強大，以至於想要把 agent 部署到團隊的各個職能。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1739s" target="_blank" rel="noopener noreferrer">28:59</a> 而以 CREAO 來說，我可以從基礎設施的角度來解釋這一點，因為就像我說的，很多公司需要 agent 在雲端執行。但他們首先嘗試的可能像是把本機 agent 放進虛擬機器裡，然後在雲端執行。然後他們很快就會發現這可能不是最好的解決方案。所以他們可能會去想，我是不是要招募一個團隊或 agent 專家，從頭打造 agent 基礎設施。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1771s" target="_blank" rel="noopener noreferrer">29:31</a> 但我認為這不是正確的思維，因為無論是針對 agent runtime、記憶還是檔案系統，都有很多公司在基礎設施端投入。所以我會說，身為應用層的公司，公司應該專注於自己的智慧與領域知識，並盡可能利用現有的基礎設施來建構他們的 agent 解決方案。</p>
+<h2 id="sec-9">章節 9：隱私與本機 AI（29:52）</h2>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1797s" target="_blank" rel="noopener noreferrer">29:57</a> 否則他們會浪費很多時間去重新發明和重新打造已經存在的東西。所以基本上你的意思是，在某些層面上思維才是瓶頸，而不只是你前面提到的 harness 層。我想這稍微引起了我的共鳴，因為對我來說，我在一家上市公司工作，我的同事，也就是行銷長，開始跟我要 Instinct 的代碼，對吧？Instinct 的邀請碼，她正在安裝，然後給我回饋。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1828s" target="_blank" rel="noopener noreferrer">30:28</a> 所以她親眼見證了這一點，當你讓非技術人員開始使用那些 agent 時，我認為百聞不如一見，對吧？我也想回過頭來問 Bill。我剛才跳過你的原因，是我有一個更重要的問題要問你。聽起來很令人期待。在我問你這個問題之前，容我厚臉皮地宣傳一下，因為這和我日常的工作有關。我在 Gen 工作。我負責的事情之一其實就是開發消費端產品。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1861s" target="_blank" rel="noopener noreferrer">31:01</a> 我們有 Norton Neo 這款 AI 瀏覽器，還有 Norton Family Assistant。那是一款家庭取向的助理。但企業端和消費端之間的差異之一，在於企業端，對吧？所有的 prompt 都屬於你的公司。所以沒有隱私可言，什麼都沒有，對吧？你就直接交出去，然後大家會——我想 Peng 剛才提到了人在迴圈裡，或者可能是在營運中，但也包括評估。所以營運——企業解決方案會看到你所有的 prompt，然後一次又一次地評估。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1896s" target="_blank" rel="noopener noreferrer">31:36</a> 但你猜怎麼著？對人類、對消費者來說，他們不希望任何 prompt 被看見。理想情況下，他們希望 prompt 留在機器本機上。他們甚至不希望任何東西留在雲端。當然，要把一切都放在本機，我們大概還有一段距離。你或許可以為我們多聊一些。但我的關鍵問題是，當我想到我的聽眾時，對吧？在理想的世界裡，他們希望所有東西都能在筆電上執行。我們什麼時候能看到這樣的情況？就是你能把 AI 模型跑得相當不錯，對吧？在本機筆電上完成相當複雜的任務。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1930s" target="_blank" rel="noopener noreferrer">32:10</a> 你稍早已經說過了，對吧？你們正在做這件事、正在克服這個問題。300 億的模型有可能在 32 GB 的機器上執行。我會說那仍然有點勉強。32 GB 的機器依然不是一般消費者的筆電。你能告訴我們還有多遠，以及你們有什麼計畫能讓我的聽眾在本機上執行 AI 嗎？我認為這裡有兩個視角。我想先處理企業端的問題。是的，員工把資料送到企業雲端是沒問題的，然後企業擁有員工所有知識的所有權。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1962s" target="_blank" rel="noopener noreferrer">32:42</a> 但企業自己本身並不想把資料送到雲端。像 Harvey 大概對此有第一手的體會。他們就像是說：「噢，我要把所有的法律訴訟文件都送到公有雲上，然後說『你們全都可以拿去』。」天曉得 OpenAI 和 Anthropic 會不會拿去訓練，因為他們非常樂意支付你訴訟費用。就像是說：「我就要拿你的資料，付你 10 萬美元，呃，1 億美元，只為了拿到你的資料。」但是……所以，至少道理是一樣的。凡是擁有知識或擁有資料的人，都不想把它交出去。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1993s" target="_blank" rel="noopener noreferrer">33:13</a> 所以企業不想交出自己的專門知識、自己的 SOP、自己的訴訟文件、自己的內部文件。消費者不想交出自己的銀行帳戶資訊、個人資訊、對話紀錄，所有這些。對吧？所以，我們現在處於一個階段，我認為許多企業確實正走向私有部署，然後—— 在辦公室內部署 AI box、AI 工作站，甚至購買 AI PC。所以 32 GB 的機器，是的，那其實不太是給消費者用的。很多科技狂熱者會購買這些 AI PC，但 AI PC 的銷售成長實際上沒有資料中心那麼快。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2033s" target="_blank" rel="noopener noreferrer">33:53</a> 這裡有些資料。我想在 2026 年，AI PC 的銷量大約是 1.43 億台。然後明年會達到 1.65 億台，這算是非常微幅的成長，對吧？如果拿 AI 的成長來比，你會預期有 5 倍成長，但我們看到的只有 20%，其實不到 20% 的成長。原因在於，我們沒有看到足夠的東西在 AI PC 上執行。所以 Microsoft 掀起了 Copilot PC 這股大浪潮，但 95% 的負載仍然在雲端執行，這有點好笑，因為你們真的買了這些晶片，像是 X Elite、Panther Lake，還有 AMD 的 Ryzen Strix。</p>
+<h2 id="sec-10">章節 10：小模型追上來了（34:20）</h2>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2068s" target="_blank" rel="noopener noreferrer">34:28</a> 所以我們看到我們訓練的模型能夠達到——大約是 Luna 水準的能力。那是在 30B 級別的能力。而你大多數的日常任務，我想大概需要的是介於 Luna 和 Terra 之間的能力，那樣就夠好了。所以時間上的差距，只要看看歷史就知道，對吧？如果回溯 2 年前，拿 30B 模型跟前沿模型比，差距是 2 到 3 年的時間跨度。如果你取公開開源模型 27B 某個時間點的狀況，我們就看 3.8、一個 3.8、27B。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2104s" target="_blank" rel="noopener noreferrer">35:04</a> 你甚至不需要討論我們的模型，單純看非常通用的開源模型就可以了。如果你回溯它相對於前沿模型的水準，差距大約是 6 個月。所以我們都看到了前沿模型與開源小模型之間的領先時間大幅縮短。你可以看到那個數字正在變小。所以我的預期是，大概在未來 2 年內，我們會看到每個消費者手中都擁有一台裝置，實際上很可能會是一支手機，</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2136s" target="_blank" rel="noopener noreferrer">35:36</a> 在未來 2 年內，它將擁有足夠的算力，讓你執行類似現今 Luna 到 Terra 水準的模型。你認為為什麼大廠——當我說大廠時，我指的是 Anthropic、OpenAI 這類公司——沒有把太多重心、沒有投入太多研究或—— 資源和預算到小模型這件事上，因為身為新創公司的你們正在做這件事，對吧？但那些大廠——沒有一家大廠投入太多。為什麼會這樣？這在某種程度上違背了他們的商業模式，對吧？</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2168s" target="_blank" rel="noopener noreferrer">36:08</a> 如果我是 Anthropic，我會覺得我正在打造一個 5 兆參數的模型，並且租下了所有的 GPU，結果你告訴我，如果我把所有資源投入到小模型開發中，我其實可以把它放在 AI PC 上，而別人就可以直接賣硬體。如今大部分的算力基本上是在轉售 Nvidia GPU 以及資料中心裡的電力。然後你卻告訴我，我根本不需要那些東西。那違背了他們所追求的商業模式。我認為未來的趨勢是他們會做得越來越大。他們想解決的不只是我們這個時代現有的產業問題。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2202s" target="_blank" rel="noopener noreferrer">36:42</a> 他們要去解決核融合的問題。他們要去解決癌症的問題。他們要去解決下一個最大的數學難題。他們甚至可能去解決人類太空船如何飛出太陽系的問題。那才是他們應該專注的方向。那也是他們應該用所擁有的全部算力去回答的下一個 10 兆美元的問題。但是，我們缺乏記憶體。我們缺乏頻寬。我們缺乏電力。我們真正應該做的是，我們能不能盡可能利用手上已經擁有的算力。所以，只是分享另一個資料點，我認為這對今天在這裡做研究的人非常重要。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2236s" target="_blank" rel="noopener noreferrer">37:16</a> 我們做了這項研究。實際上我們下週會發布一篇關於這個主題的部落格文章。基本上從小模型的角度來看，我們到底運用了多少參數能力。實際上非常少。這非常令人驚訝。如果你做一個合成實驗，你會發現光是改變預訓練資料分布，在相同參數數量的小模型中，事實被記住的效率就能提高 10 倍。那是 10 倍的差距。所以這意味著，即使你只是改變資料本身的分布，你實際上就能獲得 10 倍的預訓練效率。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2269s" target="_blank" rel="noopener noreferrer">37:49</a> 更不用說後訓練了。所以在模型訓練範式中，我們擁有巨大的潛力，可以讓高效率的運算在本機和邊緣端實現。那非常有趣。這其實符合我的印象，那就是矽谷最聰明的人所花費的絕大部分時間，或是矽谷以外的人，都是花在前沿模型、非常大的模型上，對吧？而且傳聞中，其中一家前沿實驗室實際上要在下週三首次進行路演。我很好奇當他們聽到這個說法時——你基本上是在說，他們要做小模型，商業模式從根本上就不對。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2306s" target="_blank" rel="noopener noreferrer">38:26</a> 然後，不過你某個時候也說了，2 年內小模型就會有 Luna 那類的能力。我認為在小模型上我們已經達到 Luna 的階段了。是的，如果你微調得當，看看 Pokee 的最新表現，我們的 Isaac 模型已經可以達到 Luna 的效能，在某些使用情境下甚至比它更好。</p>
+<h2 id="sec-11">章節 11：前沿模型的報酬遞減（38:44）</h2>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2326s" target="_blank" rel="noopener noreferrer">38:46</a> 那非常有趣。這當然不是主流觀點，但我個人相信 Luna 確實能力非常強。在我自己的生活中，我大部分時間都用 Luna，因為我認為我有 70% 的事情，不需要比 Luna 更強的東西。順便問一下，Peter，你也說過類似的觀點，對吧？我想你曾跟我說過，當前沿模型提供越來越多的效能時，會出現報酬遞減的現象。你能跟觀眾稍微分享一下，你是怎麼想的嗎？</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2358s" target="_blank" rel="noopener noreferrer">39:18</a> 我想在過去幾個月裡，我們觀察到了模型改進帶給 agent 效能的報酬遞減。從 CREAO 的角度來看，我們有來自消費端和企業端的一些流量。2 個月前，我們大部分的流量來自前沿模型。而現在，我們超過 95% 的流量來自自行部署的開放權重模型，一個 flash 模型。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2391s" target="_blank" rel="noopener noreferrer">39:51</a> 從我們更換模型的這項觀察中，但我們也密切衡量 agent 效能，無論是完成一項任務所需的輪數，還是 agent 的任務品質。我們看到那裡有很小的退步，這對我們的留存和使用者轉換都沒有影響。所以從這個資料點來看，我們看到模型可以持續提升它的智慧水準。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2422s" target="_blank" rel="noopener noreferrer">40:22</a> 我同意 Bill 的看法，他們需要解決大問題，但對於大多數的日常任務，無論是你的個人助理任務，還是公司的大多數工作流程，現在的一個模型，一個小模型，大多時候就已經能解決了。</p>
+<h2 id="sec-12">章節 12：第一性原理與砍功能（40:42）</h2>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2444s" target="_blank" rel="noopener noreferrer">40:44</a> 好。Peng，正如我剛才提到的，我想回頭問這場座談的最後一個問題。你在 Elon Musk 的公司工作。有些人非常喜歡他，有些人則相反，但他確實做出了一些了不起的事情，這也是事實。光是透過參與這個專案，在打造產品、設計產品方面，你從這家公司學到了什麼？你能跟我們分享嗎？因為 Elon 是個講究第一性原理的人，但那對你來說意味著什麼？</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2476s" target="_blank" rel="noopener noreferrer">41:16</a> 在日常工作中，你能給我們一些你所看到和觀察到的事情嗎？對，我想我同意，我最大的收穫絕對是永遠從第一性原理思考和推理，而不是靠類比。當你做某件事時，不要只因為其他人都在做就跟著做。我學到的是，我認為我們的團隊有非常非常棒的出貨文化。我們在產品推出前砍掉了大量功能，而且我們現在仍不斷移除功能，重新思考問題，看看如何以最好的方式界定它。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2507s" target="_blank" rel="noopener noreferrer">41:47</a> 我可以舉的一個例子是 agent 正在使用的電腦。因為當我們推出時，看到 agent 如何在自己的電腦上操作並一步步完成我們的任務，真的很令人驚嘆。那是一個神奇的時刻。非常令人難忘，但長遠來看，我們將電腦視為 agent 可以使用的工具之一。所以，如果你從哲學層面思考，我們這樣做是為了把人拉回工作之中，還是要把人從工作中抽離，讓他們把工作委派出去？不需要一直盯著那台小電腦看。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2540s" target="_blank" rel="noopener noreferrer">42:20</a> 所以我們稍微淡化了它。你仍然可以使用它，但當你、當你……它不應該是你一直盯著看的第一件事。跟 bot 說話。那種做法的挑戰是什麼？你跳躍式前進，對吧？但這樣人們很難立刻消化或採用這項技術。你如何在兩者之間取得平衡？對，那是個很好的問題。因為非常有趣的是，在使用者研究中，我們發現這非常違反直覺，因為我們原本以為……我 想大多數人會覺得，提供給使用者的資訊越多，他們的信心可能就越高。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2574s" target="_blank" rel="noopener noreferrer">42:54</a> 他們需要所有那些中間步驟、工具呼叫的資料。但實際上，如果你再深入一層，這裡的洞察是人們不需要看到每一件事。他們只需要能夠信任 agent，然後建立起那種程度的信心。所以這就是為什麼這是一個微妙的平衡。就像當 agent 在執行時，你想提供多少細節給使用者。提供多少算是太多？所以這就是為什麼我們認為適當的程度，大概是能讓使用者知道 agent 正在運作且方向正確。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2609s" target="_blank" rel="noopener noreferrer">43:29</a> 並且正在等待結果。所以做決定的時刻，是在我向 bot 發送 prompt 時。如果在當下，系統應該、介面應該幫助我決定：我該立刻等待結果，還是乾脆先去做別的事，晚點再回來看？所以整個 UI 都將為此目的服務。這就是為什麼我們打造了這個非常動態的虛擬形象擬人化助理，來幫助人們知道……bot 正在做什麼，而不是再去加另一個狀態指示器之類的東西。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2641s" target="_blank" rel="noopener noreferrer">44:01</a> 所以，簡化、移除東西、撤掉已上線的功能，並且總是重新審視、重新思考問題空間。這有點……這……所以你用資料說明，人們其實並不是真的想看到每一個步驟。那是……看情況。這取決於工作類型，因為如果你是專業開發者，你在 IDE 裡工作，那當然，因為這裡的所有資料對你來說幾乎都有用。但如果你屬於個人領域，我只是一名知識工作者，我只是想把這份文件轉換成另一種形式，那我不需要知道幕後發生了什麼事。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2679s" target="_blank" rel="noopener noreferrer">44:39</a> 我只需要知道它走在正確的軌道上，以及如何防止出錯。</p>
+<h2 id="sec-13">章節 13：信任怎麼改變介面（44:42）</h2>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2683s" target="_blank" rel="noopener noreferrer">44:43</a> Joey，你剛才……你想說些什麼嗎？我們剛才講到哪裡？對，我們這邊也非常類似。就像我們一開始顯示了所有的思考軌跡、所有的引用出處，在法律或任何論文撰寫中，你會想引用資料，標出它來自何處。藉此我們追蹤人們點擊所有這些內容的情況，基本上就是檢視 agent 是否以律師的思考方式在正確思考。但隨著時間推移，我想信任感開始提升，就像 agent 的思考和模型都在變好。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2713s" target="_blank" rel="noopener noreferrer">45:13</a> 我們確實看到與那些中間步驟的互動減少了，但對於如何匯出文件產出並與其他人分享有了更好的信任感。所以這絕對是我們看到的趨勢，而且我們也總是在重新設計，大概每 3 個月就會圍繞主要 agent 介面做一些新的 UI 調整 因為我們知道人們對 agent 越來越信任，而昨天行得通的產品今天就行不通了。所以這就是為什麼我們得活在自己的 agent 裡，不斷改變我們自己的產品。</p>
+<h2 id="sec-14">章節 14：收尾（45:44）</h2>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2745s" target="_blank" rel="noopener noreferrer">45:45</a> 所以希望大家都有收穫，我的與談人們實際上……我學到了很多 而且你其實提到，我們需要重新思考人類該如何與 AI 或 AI agent 互動。然後 Joey 說瓶頸其實不是 harness、不是記憶、不是上下文，而是信任。而我的朋友 Bill 說，他將提供本機 AI，它的能力其實跟昨天的 Luna 一樣好。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2777s" target="_blank" rel="noopener noreferrer">46:17</a> 甚至不用等 2 年，對吧？不，我是說，我們談的是在手機上達到 Luna 等級的智慧。我們不是在說你有個 30B 模型之類的，好嗎。我想 2 年的時間，你就能在中間交會，比如一個大約 100 億參數的模型，達到像 Luna 那樣的能力，但它其實就在你的手機上。是的。基本上從昨天到 2 年後，我們差不多就能做到現在用前沿模型在做的事，對吧？而 Peter 提到，在這一點之後，前沿模型的報酬遞減。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2810s" target="_blank" rel="noopener noreferrer">46:50</a> 下週三看到這場 2 兆美元的 IPO 路演，其實會非常有趣。從我的角度來看，我只想說，在 Valley 101 這裡，我最為人所知的一件事，對你們某些人來說，你們很多人都知道 5 年半前，在 2020 年的夏天。我跟 Hongjun 做了一集 Podcast，在裡面我主張 GPT 技術將改變全人類的軌跡。那是在 ChatGPT 出現的 2 年半前。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2841s" target="_blank" rel="noopener noreferrer">47:21</a> 我想在那個時候，agent 或 AI 其實離成熟還差得遠。但今年我認為是第一次，尤其是有了 Muse，我對推出 Muse 的人非常敬佩。我和推出該產品的人吃過午餐，他是那裡的技術主管。光是聽他們怎麼做事，就令人驚嘆。我想我們終於來到了一個時間點，在我們這場之前是一場天文學的場次。這讓我想到了這個寒武紀時刻，5 億年前突然發生的寒武紀時刻，在……他剛才談到了 130 億年前氧氣就存在了。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2878s" target="_blank" rel="noopener noreferrer">47:58</a> 但我們談論的是短短 2,000 萬年之內，這麼短暫的時間裡，幾乎所有的動物都出現了，眼睛也出現了。我覺得我們正處於那個時刻，在過去 5 年以及未來 5 年這段非常短的時間內，AI 正在做出這麼大的事。我確實相信我們所有人，無論是不是來自我的產品 Norton，都將看到大量的數位員工，也將看到大量的個人助理。它將無處不在，5 年後的我們將生活在一個截然不同的世界。</p>
+<p><a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2910s" target="_blank" rel="noopener noreferrer">48:30</a> 好，到此為止，謝謝我的與談人。</p>
+</article></main>
+<footer>
+<p>本頁為非官方翻譯，由 AI 模型翻譯與審查，未經人工逐句校對；英文底稿是 YouTube 機器字幕，經 AI 依音訊校對，不等於人工對照原音。影片版權屬原權利人。另見：<a href="index.html">深度導讀</a>、<a href="player.html">字幕同步播放器</a>。</p>
+</footer>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大檢視"><button type="button" aria-label="關閉放大檢視">關閉（Esc）</button><img src="" alt=""></div>
+<script>
+(function(){
+  var box=document.getElementById('lightbox'), big=box.querySelector('img'), btn=box.querySelector('button'), last=null;
+  function open(img){last=img;big.src=img.currentSrc||img.src;big.alt=img.alt;box.classList.add('is-open');btn.focus();}
+  function close(){box.classList.remove('is-open');big.removeAttribute('src');if(last){last.focus();}}
+  document.querySelectorAll('figure img').forEach(function(img){
+    img.addEventListener('click',function(){open(img);});
+    img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img);}});
+  });
+  box.addEventListener('click',function(e){if(e.target===box||e.target===btn){close();}});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('is-open'))return;
+    if(e.key==='Escape'){close();}
+    if(e.key==='Tab'){e.preventDefault();btn.focus();}
+  });
+})();
+</script>
+</body>
+</html>

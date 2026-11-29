@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 880" width="540" height="880" role="img" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">
+<title>只改一個職能，對上整個公司一起改</title>
+<desc>依 Peter Pang 的說法畫的左右對比，不是量測結果。左邊：只改一個職能，只有工程一格亮起，PM 與設計兩格灰著，箭頭指向灰色兩格並標出瓶頸跑到這裡，下方標大概 10%–20%。右邊：整個公司一起改，工程、PM、設計三格都亮起並連在一起，下方標 10 倍、100 倍。三格的畫法是本文整理。</desc>
+<rect width="540" height="880" fill="#f9f7f4" data-ignore="1"/>
+<rect x="24" y="20" width="440" height="51" rx="25.5" fill="#fffdfa" stroke="#5c6370" stroke-width="2"/>
+<circle cx="44" cy="45.5" r="5" fill="#b9772a"/>
+<text x="60" y="53.2" font-size="22" fill="#1f2430">Peter Pang 的說法，不是量測結果</text>
+<rect x="24" y="92" width="492" height="380" rx="18" fill="#fffdfa" stroke="#ddd4c6" stroke-width="2.5"/>
+<text x="270" y="148.5" font-size="30" fill="#1f2430" font-weight="700" text-anchor="middle">只改一個職能</text>
+<rect x="48" y="168" width="140" height="84" rx="12" fill="#2f5d8a" stroke="#124846" stroke-width="2.5"/>
+<text x="118.0" y="219.8" font-size="28" fill="#ffffff" font-weight="700" text-anchor="middle">工程</text>
+<rect x="202" y="168" width="140" height="84" rx="12" fill="#e9e5de" stroke="#b3ada3" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="272.0" y="219.8" font-size="28" fill="#5c6370" font-weight="700" text-anchor="middle">PM</text>
+<rect x="356" y="168" width="140" height="84" rx="12" fill="#e9e5de" stroke="#b3ada3" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="426.0" y="219.8" font-size="28" fill="#5c6370" font-weight="700" text-anchor="middle">設計</text>
+<line x1="272.0" y1="308.0" x2="272.0" y2="274.0" stroke="#b9772a" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M272.0 262.0 L279.0 274.0 L265.0 274.0 Z" fill="#b9772a"/>
+<line x1="426.0" y1="308.0" x2="426.0" y2="274.0" stroke="#b9772a" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M426.0 262.0 L433.0 274.0 L419.0 274.0 Z" fill="#b9772a"/>
+<rect x="202" y="312" width="242" height="52" rx="26" fill="#f6e7cf" stroke="#b9772a" stroke-width="2.5"/>
+<text x="323" y="346.4" font-size="24" fill="#1f2430" font-weight="700" text-anchor="middle">瓶頸跑到這裡</text>
+<rect x="48" y="394" width="444" height="64" rx="14" fill="#dde8f3" stroke="#2f5d8a" stroke-width="2.5"/>
+<text x="270" y="437.2" font-size="32" fill="#1f2430" font-weight="700" text-anchor="middle">大概 10%–20%</text>
+<rect x="24" y="496" width="492" height="360" rx="18" fill="#fffdfa" stroke="#ddd4c6" stroke-width="2.5"/>
+<text x="270" y="552.5" font-size="30" fill="#1f2430" font-weight="700" text-anchor="middle">整個公司一起改</text>
+<rect x="48" y="572" width="140" height="84" rx="12" fill="#2f5d8a" stroke="#124846" stroke-width="2.5"/>
+<text x="118.0" y="623.8" font-size="28" fill="#ffffff" font-weight="700" text-anchor="middle">工程</text>
+<rect x="202" y="572" width="140" height="84" rx="12" fill="#2f5d8a" stroke="#124846" stroke-width="2.5"/>
+<text x="272.0" y="623.8" font-size="28" fill="#ffffff" font-weight="700" text-anchor="middle">PM</text>
+<rect x="356" y="572" width="140" height="84" rx="12" fill="#2f5d8a" stroke="#124846" stroke-width="2.5"/>
+<text x="426.0" y="623.8" font-size="28" fill="#ffffff" font-weight="700" text-anchor="middle">設計</text>
+<path d="M48 670 V686 H496 V670" fill="none" stroke="#2f5d8a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="270" y1="686" x2="270" y2="716" stroke="#2f5d8a" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="270.0" y1="716.0" x2="270.0" y2="736.0" stroke="#2f5d8a" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M270.0 748.0 L263.0 736.0 L277.0 736.0 Z" fill="#2f5d8a"/>
+<rect x="48" y="760" width="444" height="64" rx="14" fill="#dde8f3" stroke="#2f5d8a" stroke-width="2.5"/>
+<text x="270" y="803.2" font-size="32" fill="#1f2430" font-weight="700" text-anchor="middle">10 倍、100 倍</text>
+</svg>

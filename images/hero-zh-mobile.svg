@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 720" width="540" height="720" role="img" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">
+<title>封面示意：四個方塊各在不同高度的一層</title>
+<desc>本文製作的抽象封面示意，不是影片畫面，圖內沒有文字。畫面分成四層由下往上的淺色橫帶，四個不同顏色的方塊（青綠、藍、紫、玫紅）各自站在不同高度的一層上，由左下往右上階梯式排開，一條細線把四個方塊串起來。意思是同一個問題，四個答案落在不同的位置。系統設定減少動態時，動畫停止，停在靜態畫面。</desc>
+<style>.bob{animation:bob 9s ease-in-out infinite}.b2{animation-delay:-2.2s}.b3{animation-delay:-4.5s}.b4{animation-delay:-6.7s}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@media (prefers-reduced-motion: reduce){.bob{animation:none !important}}</style>
+<rect width="540" height="720" fill="#f9f7f4" data-ignore="1"/>
+<rect x="30" y="534" width="480" height="160" rx="16" fill="#f1ede6" stroke="none" stroke-width="0"/>
+<line x1="54" y1="680" x2="486" y2="680" stroke="#d8d0c2" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 10"/>
+<rect x="30" y="366" width="480" height="160" rx="16" fill="#ece7de" stroke="none" stroke-width="0"/>
+<line x1="54" y1="512" x2="486" y2="512" stroke="#d8d0c2" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 10"/>
+<rect x="30" y="198" width="480" height="160" rx="16" fill="#f1ede6" stroke="none" stroke-width="0"/>
+<line x1="54" y1="344" x2="486" y2="344" stroke="#d8d0c2" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 10"/>
+<rect x="30" y="30" width="480" height="160" rx="16" fill="#ece7de" stroke="none" stroke-width="0"/>
+<line x1="54" y1="176" x2="486" y2="176" stroke="#d8d0c2" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 10"/>
+<path d="M130 600 C145.8 572.0 193.3 488.0 225 432 C256.7 376.0 288.3 320.0 320 264 C351.7 208.0 399.2 124.0 415 96" fill="none" stroke="#124846" stroke-width="3" stroke-linecap="round"/>
+<g class="bob b1">
+<rect x="94.0" y="566.0" width="84" height="84" rx="12" fill="#1f2430" fill-opacity="0.10"/>
+<rect x="88.0" y="558.0" width="84" height="84" rx="12" fill="#1f6f6b"/>
+<rect x="100.0" y="570.0" width="60" height="60" rx="6" fill="#dcefed" fill-opacity="0.35"/>
+<circle cx="130" cy="600" r="7" fill="#124846"/>
+</g>
+<g class="bob b2">
+<rect x="189.0" y="398.0" width="84" height="84" rx="12" fill="#1f2430" fill-opacity="0.10"/>
+<rect x="183.0" y="390.0" width="84" height="84" rx="12" fill="#2f5d8a"/>
+<rect x="195.0" y="402.0" width="60" height="60" rx="6" fill="#dde8f3" fill-opacity="0.35"/>
+<circle cx="225" cy="432" r="7" fill="#124846"/>
+</g>
+<g class="bob b3">
+<rect x="284.0" y="230.0" width="84" height="84" rx="12" fill="#1f2430" fill-opacity="0.10"/>
+<rect x="278.0" y="222.0" width="84" height="84" rx="12" fill="#7a4a7a"/>
+<rect x="290.0" y="234.0" width="60" height="60" rx="6" fill="#ecdfec" fill-opacity="0.35"/>
+<circle cx="320" cy="264" r="7" fill="#124846"/>
+</g>
+<g class="bob b4">
+<rect x="379.0" y="62.0" width="84" height="84" rx="12" fill="#1f2430" fill-opacity="0.10"/>
+<rect x="373.0" y="54.0" width="84" height="84" rx="12" fill="#a04a5a"/>
+<rect x="385.0" y="66.0" width="60" height="60" rx="6" fill="#f4dfe2" fill-opacity="0.35"/>
+<circle cx="415" cy="96" r="7" fill="#124846"/>
+</g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 790" width="540" height="790" role="img" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">
+<title>32GB AI PC 的記憶體怎麼被分掉</title>
+<desc>依 Bill Zhu 在台上的口述畫的示意：一條 32GB 記憶體的橫條切成兩半，一半是 Windows 與系統 16GB，另一半是剩下 16GB。剩下的 16GB 再分成模型、上下文、KV cache 三塊，三塊之間用雙向箭頭表示彼此爭用空間，三塊的比例只是示意，不代表實際大小。圖上的數字是 Bill Zhu 在台上的口述，不是實測；爭用的畫法是本文整理。</desc>
+<rect width="540" height="790" fill="#f9f7f4" data-ignore="1"/>
+<rect x="24" y="20" width="360" height="51" rx="25.5" fill="#fffdfa" stroke="#5c6370" stroke-width="2"/>
+<circle cx="44" cy="45.5" r="5" fill="#b9772a"/>
+<text x="60" y="53.2" font-size="22" fill="#1f2430">數字為 Bill Zhu 在台上的口述</text>
+<text x="270" y="129.9" font-size="34" fill="#1f2430" font-weight="700" text-anchor="middle">32GB 記憶體</text>
+<line x1="24" y1="150" x2="516" y2="150" stroke="#124846" stroke-width="3" stroke-linecap="round"/>
+<line x1="24" y1="150" x2="24" y2="162" stroke="#124846" stroke-width="3" stroke-linecap="round"/>
+<line x1="516" y1="150" x2="516" y2="162" stroke="#124846" stroke-width="3" stroke-linecap="round"/>
+<rect x="24" y="172" width="492" height="290" rx="16" fill="#f6e7cf" stroke="#b9772a" stroke-width="3"/>
+<text x="270" y="327.5" font-size="30" fill="#1f2430" font-weight="700" text-anchor="middle">Windows 與系統 16GB</text>
+<rect x="24" y="462" width="492" height="290" rx="16" fill="#dcefed" stroke="#1f6f6b" stroke-width="3"/>
+<text x="270" y="508.5" font-size="30" fill="#1f2430" font-weight="700" text-anchor="middle">剩下 16GB</text>
+<rect x="40" y="530" width="136" height="100" rx="12" fill="#fffdfa" stroke="#1f6f6b" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="108" y="588.4" font-size="24" fill="#1f2430" font-weight="700" text-anchor="middle">模型</text>
+<rect x="192" y="530" width="136" height="100" rx="12" fill="#fffdfa" stroke="#1f6f6b" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="260" y="588.4" font-size="24" fill="#1f2430" font-weight="700" text-anchor="middle">上下文</text>
+<rect x="344" y="530" width="136" height="100" rx="12" fill="#fffdfa" stroke="#1f6f6b" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="412" y="588.4" font-size="24" fill="#1f2430" font-weight="700" text-anchor="middle">KV cache</text>
+<line x1="120.0" y1="666.0" x2="239.0" y2="666.0" stroke="#1f6f6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M250.0 666.0 L239.0 673.0 L239.0 659.0 Z" fill="#1f6f6b"/>
+<line x1="250.0" y1="666.0" x2="131.0" y2="666.0" stroke="#1f6f6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M120.0 666.0 L131.0 659.0 L131.0 673.0 Z" fill="#1f6f6b"/>
+<line x1="290.0" y1="666.0" x2="389.0" y2="666.0" stroke="#1f6f6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M400.0 666.0 L389.0 673.0 L389.0 659.0 Z" fill="#1f6f6b"/>
+<line x1="400.0" y1="666.0" x2="301.0" y2="666.0" stroke="#1f6f6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M290.0 666.0 L301.0 659.0 L301.0 673.0 Z" fill="#1f6f6b"/>
+<text x="270" y="720.4" font-size="24" fill="#5c6370" text-anchor="middle">三塊比例為示意</text>
+</svg>

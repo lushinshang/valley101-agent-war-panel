@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">
+<title>信任怎麼一步步給</title>
+<desc>依 Joey Wang 的說法畫的兩條線，兩者分開標示。上方是 Harvey 的客戶：先給一些文件、發現有用、放進更多資料並開更多權限，畫成由低到高的三階階梯。下方另一條是 Joey 舉的個人助理例子，不是 Harvey 客戶的做法：授權購買的金額由 5 美元、100 美元到 1,000 美元。階梯與刻度的畫法是本文整理。</desc>
+<rect width="960" height="540" fill="#f9f7f4" data-ignore="1"/>
+<rect x="40" y="20" width="250" height="51" rx="25.5" fill="#fffdfa" stroke="#5c6370" stroke-width="2"/>
+<circle cx="60" cy="45.5" r="5" fill="#b9772a"/>
+<text x="76" y="53.2" font-size="22" fill="#1f2430">Joey Wang 的說法</text>
+<text x="40" y="112" font-size="28" fill="#a04a5a" font-weight="700">Harvey 的客戶</text>
+<line x1="40" y1="128" x2="920" y2="128" stroke="#a04a5a" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 8"/>
+<rect x="40" y="220" width="288" height="80" rx="12" fill="#f4dfe2" stroke="#a04a5a" stroke-width="2.5"/>
+<text x="184" y="269.1" font-size="26" fill="#1f2430" font-weight="700" text-anchor="middle">先給一些文件</text>
+<rect x="336" y="180" width="288" height="120" rx="12" fill="#f4dfe2" stroke="#a04a5a" stroke-width="2.5"/>
+<text x="480" y="249.1" font-size="26" fill="#1f2430" font-weight="700" text-anchor="middle">發現有用</text>
+<rect x="632" y="140" width="288" height="160" rx="12" fill="#f4dfe2" stroke="#a04a5a" stroke-width="2.5"/>
+<text x="776" y="211.6" font-size="26" fill="#1f2430" font-weight="700" text-anchor="middle"><tspan x="776" dy="0">放進更多資料、</tspan><tspan x="776" dy="35">開更多權限</tspan></text>
+<rect x="30" y="338" width="900" height="176" rx="16" fill="#f6e7cf" stroke="#b9772a" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="60" y="374" font-size="26" fill="#1f2430" font-weight="700">個人助理的例子：授權購買</text>
+<line x1="110" y1="430" x2="850" y2="430" stroke="#b9772a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="200" cy="430" r="13" fill="#b9772a" stroke="#f6e7cf" stroke-width="4"/>
+<text x="200" y="489.1" font-size="26" fill="#1f2430" font-weight="700" text-anchor="middle">5 美元</text>
+<circle cx="480" cy="430" r="20" fill="#b9772a" stroke="#f6e7cf" stroke-width="4"/>
+<text x="480" y="489.1" font-size="26" fill="#1f2430" font-weight="700" text-anchor="middle">100 美元</text>
+<circle cx="760" cy="430" r="28" fill="#b9772a" stroke="#f6e7cf" stroke-width="4"/>
+<text x="760" y="489.1" font-size="26" fill="#1f2430" font-weight="700" text-anchor="middle">1,000 美元</text>
+</svg>

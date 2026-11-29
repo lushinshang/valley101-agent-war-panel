@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f7b6c%27/%3E%3Cpath d=%27M12 46 26 30l8 8 18-22%27 stroke=%27white%27 stroke-width=%277%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<title>agent 卡在哪？矽谷101 圓桌上四個做 agent 的人，四個答案</title>
+<meta name="description" content="2026 年 10 月的矽谷101 年度大會上，主持人 Howie Xu 問台上四位做 agent 的人：agent 要再往上走一層，卡在哪裡？CREAO 的 Peter Pang 說是雲端的基礎設施，Pokee AI 的 Bill Zhu 說是本機的記憶體與算力，Harvey 的 Joey Wang 說是信任，Grok Bot 設計師 Peng Zheng 說瓶頸之一是人還在迴圈裡。本文整理四個人各自的理由，分清哪些是他們自家的數字，並附上台上說法與公開紀錄對不起來的地方。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="agent 卡在哪？矽谷101 圓桌上四個做 agent 的人，四個答案">
+<meta property="og:description" content="2026 年 10 月的矽谷101 年度大會上，主持人 Howie Xu 問台上四位做 agent 的人：agent 要再往上走一層，卡在哪裡？CREAO 的 Peter Pang 說是雲端的基礎設施，Pokee AI 的 Bill Zhu 說是本機的記憶體與算力，Harvey 的 Joey Wang 說是信任，Grok Bot 設計師 Peng Zheng 說瓶頸之一是人還在迴圈裡。本文整理四個人各自的理由，分清哪些是他們自家的數字，並附上台上說法與公開紀錄對不起來的地方。">
+<meta property="og:image" content="https://lushinshang.github.io/valley101-agent-war-panel/images/og-hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="抽象封面示意圖：四個不同顏色的方塊各在不同高度的一層上，一條細線把它們串起來。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="agent 卡在哪？矽谷101 圓桌上四個做 agent 的人，四個答案">
+<meta name="twitter:description" content="2026 年 10 月的矽谷101 年度大會上，主持人 Howie Xu 問台上四位做 agent 的人：agent 要再往上走一層，卡在哪裡？CREAO 的 Peter Pang 說是雲端的基礎設施，Pokee AI 的 Bill Zhu 說是本機的記憶體與算力，Harvey 的 Joey Wang 說是信任，Grok Bot 設計師 Peng Zheng 說瓶頸之一是人還在迴圈裡。本文整理四個人各自的理由，分清哪些是他們自家的數字，並附上台上說法與公開紀錄對不起來的地方。">
+<meta name="twitter:image" content="https://lushinshang.github.io/valley101-agent-war-panel/images/og-hero.jpg">
+<meta property="og:url" content="https://lushinshang.github.io/valley101-agent-war-panel/">
+<style>
+:root{
+  --bg:#f9f7f4; --surface:#fffdf9; --ink:#1a1a1a; --muted:#5f5b54; --line:#e4dfd6;
+  --accent:#0f7b6c; --accent-ink:#0b5c51; --note:#f0ebe1; --code:#ece6d8; --link:#1f5f99;
+  --card:#fff6e8; --card-line:#e8c99a; --shadow:0 6px 24px rgba(40,30,10,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1b1a18; --surface:#26241f; --ink:#ece8de; --muted:#aaa497; --line:#3a3730;
+    --accent:#4fc1ad; --accent-ink:#7fd6c6; --note:#2f2c25; --code:#33302a; --link:#8fbde8;
+    --card:#2d2820; --card-line:#5b4a30; --shadow:0 6px 24px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#fff;padding:8px 14px;z-index:300}
+.skip:focus{left:8px;top:8px}
+nav.toc{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc ul{list-style:none;margin:0 auto;padding:0 16px;max-width:1120px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  white-space:nowrap;-webkit-overflow-scrolling:touch;min-height:52px;align-items:center}
+nav.toc ul::-webkit-scrollbar{display:none}
+nav.toc a{display:inline-block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;min-height:36px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--note);color:var(--ink)}
+a{color:var(--link);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.page{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+header.hero{padding:56px 0 8px;text-align:center}
+.eyebrow{margin:0 0 8px;color:var(--accent-ink);font-weight:700;letter-spacing:0;font-size:14px}
+h1{margin:0 auto 14px;max-width:820px;font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem);line-height:1.3;text-wrap:balance}
+.byline{margin:0 0 6px;color:var(--muted);font-size:14px}
+.video-link{margin:0 0 28px;font-size:14px}
+figure{margin:32px 0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:var(--ar-d,16/9);object-fit:contain;border-radius:12px;
+  box-shadow:var(--shadow);background:var(--surface);cursor:zoom-in}
+@media (max-width:640px){figure picture img{aspect-ratio:var(--ar-m,9/16)}}
+@media (max-width:640px){figure.hero-figure picture img{max-width:300px;margin:0 auto}}
+figure.hero-figure{max-width:720px;margin-left:auto;margin-right:auto}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+p.figcap{margin:-18px auto 1.4em;text-align:center;font-size:14px;color:var(--muted)}
+figcaption{margin:10px auto 0;max-width:720px;font-size:14px;line-height:1.55;color:var(--muted);text-align:center}
+article{max-width:720px;margin:0 auto}
+article figure.section-figure{margin-left:50%;transform:translateX(-50%);width:min(860px,calc(100vw - 32px))}
+h2{margin:56px 0 12px;font-size:1.55rem;line-height:1.4;scroll-margin-top:72px;text-wrap:balance;
+  border-left:5px solid var(--accent);padding-left:14px;margin-left:-19px}
+h3{margin:36px 0 8px;font-size:1.2rem;line-height:1.45}
+p{margin:0 0 1.1em}
+ul,ol{margin:0 0 1.2em;padding-left:1.4em}
+li{margin:.35em 0}
+strong{font-weight:700}
+code{background:var(--code);padding:.1em .4em;border-radius:5px;font:0.9em ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+section.summary-card{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:6px 22px 10px;margin:24px 0 8px;box-shadow:var(--shadow)}
+section.summary-card h2{margin:14px 0 8px;font-size:1.2rem;border-left:0;padding-left:0;margin-left:0}
+section.summary-card p{margin:0 0 .8em;font-size:16.5px}
+ol.takeaways{padding-left:1.6em}
+ol.takeaways li{margin:.8em 0;padding-left:.2em}
+ol.takeaways li::marker{color:var(--accent-ink);font-weight:700}
+ul.sources li{overflow-wrap:anywhere}
+aside.note{background:var(--note);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:0 0 1.6em;font-size:15px;color:var(--ink)}
+aside.note p,aside.note ul{margin:0 0 .6em}
+aside.note ul{padding-left:1.3em}
+figure.diagram{margin:28px 0}
+.mermaid-scroll{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;-webkit-overflow-scrolling:touch}
+.mermaid-scroll pre{margin:0;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;color:var(--ink)}
+.mermaid-scroll svg{display:block;margin:0 auto;height:auto;max-width:100%}
+.table-scroll{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.table-scroll table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;line-height:1.55}
+.table-scroll th,.table-scroll td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.table-scroll th{background:var(--note);font-weight:700}
+.table-scroll tr:last-child td{border-bottom:0}
+.table-scroll td.k{font-weight:600;white-space:nowrap}
+.table-scroll td.nw{white-space:nowrap}
+.table-scroll.wide{margin-left:50%;transform:translateX(-50%);width:min(1040px,calc(100vw - 32px))}
+@media (max-width:640px){.table-scroll.wide{margin-left:0;transform:none;width:auto}}
+@media (max-width:640px){
+  .table-scroll{overflow-x:visible}
+  .table-scroll table{min-width:0}
+  .table-scroll thead{position:absolute;left:-9999px}
+  .table-scroll tr,.table-scroll td{display:block}
+  .table-scroll tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .table-scroll tr:last-child{border-bottom:0}
+  .table-scroll td{padding:2px 0;border:0}
+  .table-scroll td.k{color:var(--accent-ink);white-space:normal}
+  .table-scroll td.nw{white-space:normal}
+  .table-scroll td::before{content:attr(data-label) "：";font-weight:700;color:var(--muted);font-size:13px}
+}
+
+p.lede{margin:0 auto 10px;max-width:760px;color:var(--muted);font-size:16px;line-height:1.65}
+footer{max-width:720px;margin:64px auto 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(20,18,14,.9);align-items:center;justify-content:center;padding:24px}
+.lightbox.is-open{display:flex}
+.lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
+.lightbox button{position:absolute;top:14px;right:14px;min-width:44px;min-height:44px;padding:8px 14px;border:0;border-radius:999px;
+  background:#fff;color:#222;font-size:15px;cursor:pointer}
+@media (max-width:760px){
+  h2{margin-left:0;border-left:0;padding-left:0;border-top:3px solid var(--accent);padding-top:10px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page{padding:0 16px 64px}
+  header.hero{padding-top:36px}
+  h2{font-size:1.35rem}
+  section.summary-card{padding:4px 16px 8px}
+}
+</style>
+<style data-theme>
+/* theme: custom */
+:root{--bg:#f9f7f4;--surface:#fffdf9;--ink:#1a1a1a;--muted:#5f5b54;--line:#e4dfd6;--accent:#1f6f6b;--accent-ink:#175652;--note:#f0ebe1;--code:#ece6d8;--link:#1f5f99;--card:#fff6e8;--card-line:#e8c99a;--shadow:0 6px 24px rgba(40,30,10,.08);--th-signal:var(--accent);--th-on-accent:#ffffff;--th-h1-size:clamp(1.8rem,1.15rem + 2.6vw,3rem);--th-h1-weight:800;--th-h1-spacing:-0.01em;--th-h1-line:1.25;}
+@media (prefers-color-scheme: dark){:root{--bg:#1b1a18;--surface:#26241f;--ink:#ece8de;--muted:#aaa497;--line:#3a3730;--accent:#7cc9c2;--accent-ink:#9ad8d2;--note:#2f2c25;--code:#33302a;--link:#8fbde8;--card:#2d2820;--card-line:#5b4a30;--shadow:0 6px 24px rgba(0,0,0,.35);--th-signal:var(--accent);--th-on-accent:#111111;}}
+.skip{color:var(--th-on-accent)}
+h1{word-break:keep-all;overflow-wrap:anywhere;font-size:var(--th-h1-size);font-weight:var(--th-h1-weight);letter-spacing:var(--th-h1-spacing);line-height:var(--th-h1-line);}
+</style>
+<style data-polish>
+/* 摘要卡片內的圖不要超出卡片（預設 section-figure 會放寬到 860px 並以 transform 置中） */
+.summary-card figure.section-figure{margin:18px 0 6px;transform:none;width:100%}
+
+/* ===== 沿用前一篇導讀經版面審查後的樣式，依本篇調整（只管外觀與互動，不改內容） ===== */
+
+/* 色彩：強調色取自示意圖的磚紅（theme tokens） */
+:root{color-scheme:light dark;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+/* 開場與標題階層 */
+body{font-variant-numeric:tabular-nums;line-break:strict}
+header.hero{padding:clamp(40px,7vw,84px) 0 12px}
+.eyebrow{letter-spacing:.18em;font-size:12.5px;margin-bottom:14px}
+p.lede{text-wrap:balance}
+.byline{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em}
+.nowrap-date{white-space:nowrap}
+article{counter-reset:sec}
+article h2{counter-increment:sec}
+article h2::before{content:counter(sec,decimal-leading-zero);display:block;font:600 12px/1 var(--mono);letter-spacing:.14em;color:var(--accent-ink);margin-bottom:8px}
+@media (max-width:640px){h1,h2{text-wrap:pretty}}
+
+/* 製作聲明：保留在原位，視覺降為註記，把強調樣式留給正文的重點引言 */
+article > aside.note:first-of-type{background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:14px;color:var(--muted)}
+article > aside.note:first-of-type p{margin:0}
+article > aside.note:first-of-type + p{font-size:14.5px;color:var(--muted);padding-bottom:22px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+
+/* 連結與時間戳 */
+article a{text-decoration-thickness:1px;text-underline-offset:.24em;text-decoration-color:color-mix(in srgb,var(--link) 45%,transparent);transition:text-decoration-color .18s ease,background-color .18s ease}
+article a:hover{text-decoration-color:var(--link)}
+a.ts-pill{display:inline;padding:1px 7px;margin:0;border-radius:999px;background:color-mix(in srgb,var(--link) 11%,transparent);font:600 .8em/1.6 var(--mono);text-decoration:none;white-space:nowrap}
+a.ts-pill:hover{background:color-mix(in srgb,var(--link) 22%,transparent)}
+ul.sources li{margin:.6em 0}
+
+/* 圖：細框、封面與內文圖同寬、放大提示、滑過微浮起 */
+figure img{border:1px solid color-mix(in srgb,var(--line) 85%,transparent);transition:translate .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease}
+@media (min-width:920px){
+  figure.hero-figure{max-width:none;width:min(860px,calc(100vw - 48px));margin-left:calc((100% - min(860px,100vw - 48px)) / 2)}
+}
+figure picture{display:block;position:relative}
+@media (hover:hover){
+  figure img:hover{translate:0 -2px;box-shadow:0 12px 32px rgba(40,30,10,.14)}
+  figure picture::after{content:"放大 ⤢";position:absolute;right:12px;top:12px;padding:3px 10px;border-radius:999px;font-size:12px;line-height:1.5;background:color-mix(in srgb,var(--ink) 78%,transparent);color:var(--bg);opacity:0;pointer-events:none;transition:opacity .2s ease}
+  figure:hover picture::after,figure:focus-within picture::after{opacity:.92}
+}
+@media (hover:none){figure figcaption::after{content:"（點圖可放大）";white-space:nowrap}}
+html.js-reveal figure.section-figure:not(.is-in){opacity:0;translate:0 14px}
+html.js-reveal figure.section-figure{transition:opacity .6s ease,translate .6s cubic-bezier(.22,1,.36,1)}
+
+/* 深色模式：示意圖原本是整塊米白，改為反相後轉回色相，保留磚紅、藍、赭黃 */
+@media (prefers-color-scheme: dark){
+  figure img[src$=".svg"],.lightbox img[src$=".svg"]{filter:invert(.9) hue-rotate(180deg) saturate(1.15);background:#e6e2da;box-shadow:none;border-color:transparent}
+  figure img[src$=".png"],figure img[src$=".webp"],.lightbox img[src$=".png"],.lightbox img[src$=".webp"]{filter:brightness(.86) contrast(1.04)}
+  figure img:hover{box-shadow:none}
+}
+
+/* 摘要卡片：拉開內距，內層不再疊陰影；修正手機版卡片標題多出的頂線 */
+section.summary-card{padding:20px 24px 22px;border-radius:16px;box-shadow:none}
+section.summary-card h2{border-top:0;padding-top:0;margin-top:0}
+section.summary-card .table-scroll{border-radius:10px;border-color:color-mix(in srgb,var(--card-line) 70%,transparent)}
+section.summary-card figure img{box-shadow:none;border-radius:10px;border-color:color-mix(in srgb,var(--card-line) 65%,transparent)}
+@media (max-width:640px){section.summary-card{padding:16px}}
+
+/* 表格第一欄要有層級（模板的 .k 樣式沒有對到這頁的 class） */
+.table-scroll td:first-child{font-weight:700;color:var(--accent-ink)}
+@media (max-width:640px){
+  .table-scroll td:first-child{font-size:16px;padding-bottom:6px;margin-bottom:6px;border-bottom:1px dashed var(--line)}
+  .table-scroll td:first-child::before{display:none}
+  .table-scroll td + td{padding:3px 0}
+}
+
+/* 導覽：閱讀進度、目前章節、手機邊緣淡出與觸控高度、寬螢幕改左側目錄 */
+nav.toc::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:var(--read-progress,0%);background:var(--accent);pointer-events:none}
+nav.toc a{transition:background-color .18s ease,color .18s ease}
+nav.toc a[aria-current="location"]{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent-ink);font-weight:700}
+@media (max-width:899px){
+  nav.toc ul{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 40px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 40px),transparent 100%);padding-right:36px;min-height:56px}
+  nav.toc a{display:inline-flex;align-items:center;min-height:44px;padding:0 13px}
+}
+@media (min-width:900px) and (max-width:1339px){nav.toc ul{justify-content:center}}
+@media (min-width:1340px){
+  nav.toc{position:fixed;top:104px;left:28px;width:176px;background:transparent;backdrop-filter:none;border-bottom:0}
+  nav.toc::after{position:fixed;top:0;left:0;bottom:auto;height:3px}
+  nav.toc ul{flex-direction:column;align-items:stretch;gap:2px;padding:0 0 0 12px;border-left:1px solid var(--line);overflow-x:hidden;overflow-y:auto;max-height:calc(100vh - 128px);min-height:0;white-space:normal;scrollbar-width:thin}
+  nav.toc a{display:block;padding:6px 10px;border-radius:6px;font-size:13.5px;min-height:32px}
+  h2{scroll-margin-top:28px}
+}
+
+/* 放大檢視：淡入、圖說、前後張 */
+.lightbox{display:flex;flex-direction:column;gap:12px;opacity:0;visibility:hidden;pointer-events:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);background:rgba(16,15,13,.92);transition:opacity .22s ease,visibility 0s linear .22s}
+.lightbox.is-open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease,visibility 0s}
+.lightbox{padding-top:68px}
+.lightbox img{max-height:min(76vh,calc(100vh - 200px));scale:.97;transition:scale .26s cubic-bezier(.22,1,.36,1)}
+.lightbox.is-open img{scale:1}
+.lightbox-cap{max-width:720px;margin:0;color:#e5e0d5;font-size:14px;line-height:1.55;text-align:center}
+.lightbox-nav{display:flex;align-items:center;gap:14px;color:#c7c1b5;font:13px/1 var(--mono)}
+.lightbox .lightbox-nav button{position:static;min-width:44px;min-height:44px;padding:0 14px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.24);font-size:14px}
+.lightbox .lightbox-nav button:hover{background:rgba(255,255,255,.26)}
+
+/* 「可以馬上試的事」：可勾選的清單，記錄只存在讀者自己的瀏覽器 */
+ol.action-list{list-style:none;padding-left:0}
+ol.action-list li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:10px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;transition:border-color .2s ease,opacity .2s ease}
+ol.action-list li.is-done{color:var(--muted);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+ol.action-list input[type="checkbox"]{width:22px;height:22px;margin:3px 0 0;flex:0 0 auto;accent-color:var(--accent);cursor:pointer}
+ol.action-list label{cursor:pointer;flex:1 1 auto;min-width:0}
+p.action-status{margin:-2px 0 1.4em;font-size:13.5px;color:var(--muted)}
+
+/* 浮動工具列：往回捲時才出現，避免遮住正在讀的內文 */
+.float-dock{position:fixed;right:18px;bottom:18px;z-index:90;display:flex;gap:4px;align-items:center;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:var(--shadow);opacity:0;visibility:hidden;translate:0 10px;transition:opacity .2s ease,visibility .2s ease,translate .2s ease}
+.float-dock.is-shown{opacity:1;visibility:visible;translate:0 0}
+.float-dock a,.float-dock button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;text-decoration:none;cursor:pointer;transition:background-color .18s ease}
+.float-dock a:hover,.float-dock button:hover{background:var(--note)}
+@media (max-width:640px){.float-dock{right:12px;bottom:12px}.float-dock a{padding:0 10px;font-size:13px}}
+
+/* 頁尾收束 */
+footer{margin-top:72px;padding:20px 0 0;border-top:2px solid var(--accent)}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<nav class="toc" aria-label="章節導覽"><ul><li><a href="#sec-1" title="先看重點">重點</a></li><li><a href="#sec-2" title="台上五個人是誰">五個人</a></li><li><a href="#sec-3" title="答案一：Peter 說，agent 搬上雲端，底層都要重做">Peter</a></li><li><a href="#sec-4" title="答案二：Bill 說，本機的記憶體不夠分">Bill</a></li><li><a href="#sec-5" title="答案三：Joey 說，卡在信任與耐心">Joey</a></li><li><a href="#sec-6" title="答案四：Peng 說，人還在迴圈裡">Peng</a></li><li><a href="#sec-7" title="Grok Bot 怎麼做出來：設計師親手做約 5%">Grok Bot</a></li><li><a href="#sec-8" title="活在自己的產品裡：Joey 說先怪自己">自己用</a></li><li><a href="#sec-9" title="整家公司一起改：Peter 說一年前卡在人的想法">AI 原生</a></li><li><a href="#sec-10" title="資料留在誰手上、小模型夠不夠用">小模型</a></li><li><a href="#sec-11" title="砍功能，以及使用者要看多少過程">看多少</a></li><li><a href="#sec-12" title="四個答案放在一起看">合看</a></li><li><a href="#sec-13" title="可以馬上做的事">行動</a></li><li><a href="#sec-14" title="與談人說法與公開紀錄的落差">落差</a></li><li><a href="#sec-15" title="讀這場圓桌要記得的限制">限制</a></li><li><a href="#sec-16" title="製作說明：這篇導讀由 AI 模型完成">製作說明</a></li><li><a href="#sec-17" title="來源清單">來源</a></li></ul></nav>
+<div class="page">
+<header class="hero">
+<p class="eyebrow">深度導讀</p>
+<h1>agent 卡在哪？矽谷101 圓桌上四個做 agent 的人，四個答案</h1>
+<p class="lede">矽谷101 Alignment 2026 圓桌 Agent War（Norton Neo 頻道，2026-10-26 上傳，48 分鐘）</p>
+<p class="byline">整理：2026-11-29　資料截至 2026-11-29</p>
+</header>
+<main id="main"><article>
+<figure class="hero-figure"><picture><source media="(max-width: 640px)" srcset="images/hero-zh-mobile.svg"><img src="images/hero-zh.svg" alt="封面示意圖：四層淺色橫帶上，四個不同顏色的方塊各站一層，由一條細線串起。" width="960" height="540" loading="eager" style="--ar-d:960/540;--ar-m:540/720" tabindex="0" role="button" aria-label="放大圖片：封面示意圖：四層淺色橫帶上，四個不同顏色的方塊各站一層，由一條細線串起。"></picture><figcaption>本文製作的抽象示意圖，不是影片畫面。</figcaption></figure>
+<aside class="note"><p>本導讀的分析與撰稿由 AI 模型完成，不是人類分析，也沒有經過人工逐句校稿；英文字幕是機器字幕經 AI 聽音校對，引言的中文是 AI 翻譯，說話者也是 AI 判斷的，見〈製作說明〉。直接引言附影片時間戳，可以點開對照原音；全文中譯見<a href="translation-zh.html">全文譯本</a>，中英對照可用<a href="player.html">字幕同步播放器</a>。</p></aside>
+<p>2026 年 10 月 10 日下午，矽谷101（Valley101）在 Sunnyvale 的 Plug and Play Tech Center 辦年度大會 Alignment 2026（<a href="https://www.sv101.net/" target="_blank" rel="noopener noreferrer">大會官網</a>），第一天 16:10 有一場圓桌，題目叫 Agent War: Agents That Actually Do the Work（<a href="https://sv101.net/event-agenda.html" target="_blank" rel="noopener noreferrer">議程</a>）。主持人 Howie Xu 問台上四位做 agent 的人同一題：agent 要從現在再往上走一層，瓶頸是什麼？是資料、模型、harness，還是大家還沒想到的東西（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=156s" target="_blank" rel="noopener noreferrer">02:36</a>）？</p>
+<p>agent 指的是能自己用工具、一步步把任務做完的 AI 程式；harness 是模型以外、讓模型真的能做事的整套東西，包括工具、記憶、檔案、執行環境、權限。主持人先回顧：他記得 2023 年 3 月出現第一個 agent 框架 AutoGPT（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=75s" target="_blank" rel="noopener noreferrer">01:15</a>）。他說那時一拿到它來看，會覺得它不成氣候，但當時 AI 業界的人在想，這是個好點子（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=93s" target="_blank" rel="noopener noreferrer">01:33</a>）；現在大家都知道 agent 已經來了，新聞上到處是 bot（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=139s" target="_blank" rel="noopener noreferrer">02:19</a>）。</p>
+<p>這一題主持人問過很多人。他說多數人答的是上下文（模型一次能讀進來的內容，像對話、檔案、工具回傳的結果）、harness，或前沿模型（各家實驗室最強、通常只能透過服務使用的模型）不夠強（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=707s" target="_blank" rel="noopener noreferrer">11:47</a>）。<strong>台上四個人的答案落在不同地方</strong>：CREAO 的 Peter Pang 說卡在雲端那一層的苦工；Pokee AI 的 Bill Zhu 說卡在一般電腦的記憶體；Harvey 的 Joey Wang 說卡在信任，主持人說他是第一個這樣答的人；替 agent 產品 Grok Bot 做設計的 Peng Zheng 認為，瓶頸之一是人還在迴圈裡（human in the loop），也就是流程裡還要靠人下指令、檢查或做決定。後半場談到整家公司改成 AI 原生（從一開始就假設有 AI 在做事）、小模型夠不夠用、使用者要看多少過程。</p>
+<p>依本文的逐句標註，主持人講話的時間約占三分之一。他不只提問，也常替來賓下結論。</p>
+<section class="summary-card" aria-labelledby="sec-1">
+<h2 id="sec-1">先看重點</h2>
+<div class="table-scroll wide" tabindex="0" role="region" aria-label="表格（可左右捲動）"><table><thead><tr><th scope="col">誰</th><th scope="col">他的答案</th><th scope="col">一句話理由</th><th scope="col">要留意什麼</th></tr></thead><tbody><tr><td class="nw" data-label="誰">Peter Pang（CREAO）</td><td data-label="他的答案">雲端的 harness 與基礎設施</td><td data-label="一句話理由">agent 從本機搬到雲端，執行環境、檔案系統、記憶都得從底層做起（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=260s" target="_blank" rel="noopener noreferrer">04:20</a>）</td><td data-label="要留意什麼">他的公司就是賣這一層</td></tr><tr><td class="nw" data-label="誰">Bill Zhu（Pokee AI）</td><td data-label="他的答案">本機的記憶體與算力</td><td data-label="一句話理由">32GB 的電腦扣掉系統只剩一半，要同時塞下模型、它讀進來的內容和暫存（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=443s" target="_blank" rel="noopener noreferrer">07:23</a>）</td><td data-label="要留意什麼">數字多是他自述，他自己做小模型</td></tr><tr><td class="nw" data-label="誰">Joey Wang（Harvey）</td><td data-label="他的答案">信任與耐心</td><td data-label="一句話理由">客戶要先願意把資料交出來，agent 才做得了事（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=653s" target="_blank" rel="noopener noreferrer">10:53</a>）</td><td data-label="要留意什麼">他談的隱私做法是自家產品的說法</td></tr><tr><td class="nw" data-label="誰">Peng Zheng（Grok Bot）</td><td data-label="他的答案">瓶頸之一是人還在迴圈裡</td><td data-label="一句話理由">現在的介面預設人坐在駕駛座（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=841s" target="_blank" rel="noopener noreferrer">14:01</a>）</td><td data-label="要留意什麼">他談的是自家產品的設計取捨</td></tr><tr><td class="nw" data-label="誰">主持人 Howie Xu（Gen）</td><td data-label="他的答案">提問兼評論</td><td data-label="一句話理由">收尾時特別拿 Joey 的信任來總結（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2760s" target="_blank" rel="noopener noreferrer">46:00</a>）</td><td data-label="要留意什麼">影片由他公司的頻道上傳</td></tr></tbody></table></div>
+</section>
+<h2 id="sec-2">台上五個人是誰</h2>
+<div class="table-scroll wide" tabindex="0" role="region" aria-label="表格（可左右捲動）"><table><thead><tr><th scope="col">人</th><th scope="col">現職與公司</th><th scope="col">為什麼聽他說</th><th scope="col">要留意的立場</th></tr></thead><tbody><tr><td class="nw" data-label="人">Howie Xu（主持人）</td><td data-label="現職與公司">Gen 的 Chief AI and Innovation Officer（<a href="https://newsroom.gendigital.com/2025-12-02-Norton-Neo,-The-Worlds-First-Safe-AI-Native-Browser,-Now-Available-for-Free-Worldwide" target="_blank" rel="noopener noreferrer">Gen 新聞稿</a>）；先前是 VMware Networking 創辦人、Cisco 與 Big Switch 的高階主管、Greylock 的駐點創業家（<a href="https://www.zscaler.com/author/hxu" target="_blank" rel="noopener noreferrer">Zscaler 作者頁</a>）</td><td data-label="為什麼聽他說">他說自己在軟體工程圈將近三十年</td><td data-label="要留意的立場">他在台上介紹自家產品</td></tr><tr><td class="nw" data-label="人">Peter Pang</td><td data-label="現職與公司">CREAO 共同創辦人兼 CTO，先前在 Meta、Apple（<a href="https://careers.creao.ai/" target="_blank" rel="noopener noreferrer">CREAO 徵才頁</a>）</td><td data-label="為什麼聽他說">CREAO 替企業與個人建置、執行、管理 agent（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=185s" target="_blank" rel="noopener noreferrer">03:05</a>）</td><td data-label="要留意的立場">他建議應用層公司別自建基礎設施，而他就是賣基礎設施的</td></tr><tr><td class="k" data-label="人">Bill Zhu</td><td data-label="現職與公司">Pokee AI 創辦人兼 CEO，本名 Zheqing Zhu，曾任 Meta 應用強化學習負責人（<a href="https://www.geekwire.com/2025/point72-ventures-leads-12m-seed-round-for-a-new-ai-agent-startup-founded-by-ex-meta-manager/" target="_blank" rel="noopener noreferrer">GeekWire</a>）</td><td data-label="為什麼聽他說">他的公司做能在本機跑的小模型</td><td data-label="要留意的立場">他說大廠不做小模型在某種程度上是商業模式使然，自己就是做小模型的；Qualcomm 是 Pokee 的投資人</td></tr><tr><td class="nw" data-label="人">Joey Wang</td><td data-label="現職與公司">Harvey 的 Engineering Lead，先前在 Figma、Uber 做了近十年行動開發（<a href="https://www.harvey.ai/blog/author/joey-wang" target="_blank" rel="noopener noreferrer">Harvey 作者頁</a>）；他說自己在 Harvey 約三年</td><td data-label="為什麼聽他說">Harvey 做給律師用的法律 AI</td><td data-label="要留意的立場">他談的信任與隱私是自家產品的經驗</td></tr><tr><td class="nw" data-label="人">Peng Zheng</td><td data-label="現職與公司">SpaceXAI 的 Grok Bot 設計師（<a href="https://www.lennysnewsletter.com/p/how-i-ai-how-two-spacexai-designers" target="_blank" rel="noopener noreferrer">Lenny&#x27;s Newsletter</a>）</td><td data-label="為什麼聽他說">他在 Grok Bot 團隊做設計</td><td data-label="要留意的立場">他談的是自家產品的設計（<a href="https://x.ai/bot" target="_blank" rel="noopener noreferrer">Grok Bot 官網</a>）</td></tr></tbody></table></div>
+<h2 id="sec-3">答案一：Peter 說，agent 搬上雲端，底層都要重做</h2>
+<p>Peter 第一個回答。CREAO 專做 agent 的 harness，他相信未來 harness 這一層會是 agent 能在企業與個人助理場景裡可靠運作的關鍵（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=201s" target="_blank" rel="noopener noreferrer">03:21</a>）。</p>
+<p>他說，要讓 agent 在雲端可靠又安全地跑，「有很多苦工要做」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=233s" target="_blank" rel="noopener noreferrer">03:53</a>）。很多人以為雲端 agent 就是把 OpenClaw 或 Hermes 這類 agent 裝進雲端的虛擬機器；他認為<strong>執行環境、檔案系統、記憶系統這些周邊基礎設施，都得從底層做起</strong>。他舉 Hermes 當例子，說它最初是為桌面或本機設計的（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=271s" target="_blank" rel="noopener noreferrer">04:31</a>）。</p>
+<p>主持人追問：現在 99% 的程式都是 AI 寫的，給它目標，harness 不就自己長出來了，為什麼這麼難（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=289s" target="_blank" rel="noopener noreferrer">04:49</a>）？Peter 回到同一件事：他們在解的難題，就是把 agent 從本機搬到雲端需要什麼（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=298s" target="_blank" rel="noopener noreferrer">04:58</a>）。agent 跑在自己電腦上，多半當工具用，不必擔心別人駭進來，也不必擔心這台機器長期維護、上下文怎麼管理（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=307s" target="_blank" rel="noopener noreferrer">05:07</a>）。到了雲端，有時你是用 agent 來經營自己的生意，就需要可靠的環境，也需要一套用雲端方式管理上下文的辦法。</p>
+<h2 id="sec-4">答案二：Bill 說，本機的記憶體不夠分</h2>
+<p>Bill 先介紹 Pokee AI：一家模型公司，做高效率的 agent 模型，能從私有雲一路跑到邊緣端與本機（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=378s" target="_blank" rel="noopener noreferrer">06:18</a>）。他說他們最近發布的模型是世界第一個有 1,000 萬 token 上下文、又能在各層高效運算的模型（token 是模型處理文字的單位）。他也說最近和 Qualcomm 一起，在一般消費者的 AI PC 上展示了自家模型（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=396s" target="_blank" rel="noopener noreferrer">06:36</a>）。官網的 Pokee-Isaac 28B 同樣自稱世界第一個真正有 1,000 萬 token 上下文的模型（<a href="https://pokee.ai/" target="_blank" rel="noopener noreferrer">pokee.ai</a>），Qualcomm 2026 年 8 月的文章也把 Pokee 列為 Snapdragon X 系列 PC 的展示夥伴（<a href="https://www.qualcomm.com/news/onq/2026/08/agentic-ai-apps-snapdragon-x-series" target="_blank" rel="noopener noreferrer">Qualcomm</a>）。</p>
+<p>難處在記憶體。他說 Nvidia 的 GPU 算力很高（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=422s" target="_blank" rel="noopener noreferrer">07:02</a>）；到了 AI PC，現在記憶體又很貴，系統的背景程式和模型推論全擠在那 32GB 的 RAM 裡（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=433s" target="_blank" rel="noopener noreferrer">07:13</a>），他說 <strong>Windows 會吃掉 16GB，只剩 16GB</strong>。</p>
+<p>剩下的 16GB 要同時顧好幾件事：放得下模型；預填充要夠快，他的解釋是模型讀入上下文的速度（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=452s" target="_blank" rel="noopener noreferrer">07:32</a>）；解碼（一個個吐出 token）也要夠快；還要留位置給 KV cache。KV cache 是模型把已讀內容的中間結果暫存起來的地方，上下文越長，它占的記憶體越多。</p>
+<figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/fig-ram32-zh-mobile.svg"><img src="images/fig-ram32-zh.svg" alt="Bill Zhu 口述的數字示意：32GB 記憶體一半是 Windows 與系統 16GB，剩下 16GB 再分給模型、上下文、KV cache 三塊，彼此爭用；三塊比例為示意。" width="960" height="540" loading="lazy" style="--ar-d:960/540;--ar-m:540/790" tabindex="0" role="button" aria-label="放大圖片：Bill Zhu 口述的數字示意：32GB 記憶體一半是 Windows 與系統 16GB，剩下 16GB 再分給模型、上下文、KV cache 三塊，彼此爭用；三塊比例為示意。"></picture><figcaption>數字是 Bill Zhu 在台上的口述，不是實測；三塊的大小與爭用是本文的示意。不是影片畫面。</figcaption></figure>
+<p>他說在 Pokee 之前，32GB 的 AI PC 跑 300 億參數的模型，上下文最多大約 16K token（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=464s" target="_blank" rel="noopener noreferrer">07:44</a>）。用 Pokee 可以到 200K，預填充每秒超過 1,000 token、解碼每秒 20 token。放到資料中心的 GPU 上，他說吞吐量大約是同尺寸標準模型的 5 倍（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=492s" target="_blank" rel="noopener noreferrer">08:12</a>）。這些都是他在台上說的數字。</p>
+<p>他的終局想像是，很多 agent 任務可以完全在本機算，最後會到手機上，再來是 PC、盒子、邊緣伺服器，<strong>只有最複雜的任務才需要上雲</strong>（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=501s" target="_blank" rel="noopener noreferrer">08:21</a>）。</p>
+<h2 id="sec-5">答案三：Joey 說，卡在信任與耐心</h2>
+<p>Joey 說，就算可靠度、延遲、基礎設施都解決了，下一步還得說服大家去用。他認為讓所有人盡量多用、盡快用 AI 的兩件事是信任與耐心（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=565s" target="_blank" rel="noopener noreferrer">09:25</a>）。<strong>他把信任和耐心並列，接著談的都是信任。</strong></p>
+<p>他說 Harvey 拿到第一個客戶，不是因為模型強：「Harvey 上線第一位客戶的時候，它勉強才能運作」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=597s" target="_blank" rel="noopener noreferrer">09:57</a>）。那時上下文只有 4K，要把上百份法律文件塞進去，團隊得自己想辦法；他說<strong>客戶信任的是這個團隊能把問題解決</strong>（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=619s" target="_blank" rel="noopener noreferrer">10:19</a>）。</p>
+<p>他的重點在資料。客戶要的除了能用的 AI，也要是「他們願意把資料交給它的 AI」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=653s" target="_blank" rel="noopener noreferrer">10:53</a>）。他拿個人助理比喻：什麼都不給，它就什麼都做不了；信任它，才會把 Gmail 交出去，至於銀行帳戶，他說至少他自己還不會給（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=661s" target="_blank" rel="noopener noreferrer">11:01</a>）。授權它買東西也一樣，「一開始授權它購買 5 美元、100 美元、1,000 美元的東西，你就開始建立信任了」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=671s" target="_blank" rel="noopener noreferrer">11:11</a>）。他說 Harvey 的客戶也是這樣：先給一些文件，發現有用，確認 Harvey 不會動用、也不拿他們的資料訓練，再放進更多資料、開更多權限（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=679s" target="_blank" rel="noopener noreferrer">11:19</a>）。</p>
+<figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/fig-trust-zh-mobile.svg"><img src="images/fig-trust-zh.svg" alt="Joey Wang 的說法。上方是 Harvey 客戶的三步：先給一些文件、發現有用、放進更多資料並開更多權限。下方另一區是他舉的個人助理例子：授權購買 5 美元、100 美元、1,000 美元。" width="960" height="540" loading="lazy" style="--ar-d:960/540;--ar-m:540/840" tabindex="0" role="button" aria-label="放大圖片：Joey Wang 的說法。上方是 Harvey 客戶的三步：先給一些文件、發現有用、放進更多資料並開更多權限。下方另一區是他舉的個人助理例子：授權購買 5 美元、100 美元、1,000 美元。"></picture><figcaption>內容是 Joey Wang 在台上說的，畫法是本文整理。金額是他舉的個人助理例子，不是 Harvey 客戶的授權額度。不是影片畫面。</figcaption></figure>
+<h2 id="sec-6">答案四：Peng 說，人還在迴圈裡</h2>
+<p>Peng 說，他認為瓶頸之一是人還在迴圈裡（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=728s" target="_blank" rel="noopener noreferrer">12:08</a>）。他把 agent 或 AI 的成熟度分成三個階段。第一階段是過去：人自己手寫程式、寫文件、做設計。第二階段是現在：人帶著一組 agent，或調度 agent 完成同樣的工作。他認為未來會走到第三階段：agent 能長時間執行，更能自己組織，做更長的任務（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=753s" target="_blank" rel="noopener noreferrer">12:33</a>）。</p>
+<figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/fig-phases-zh-mobile.svg"><img src="images/fig-phases-zh.svg" alt="Peng Zheng 的說法：第一階段自己動手，第二階段指揮一組 agent，第三階段 agent 長時間自主執行；第二、三階段之間的橫槓寫著：人一睡覺，bot 就停。" width="960" height="540" loading="lazy" style="--ar-d:960/540;--ar-m:540/720" tabindex="0" role="button" aria-label="放大圖片：Peng Zheng 的說法：第一階段自己動手，第二階段指揮一組 agent，第三階段 agent 長時間自主執行；第二、三階段之間的橫槓寫著：人一睡覺，bot 就停。"></picture><figcaption>三個階段是 Peng Zheng 在台上說的；橫槓與版面是本文的呈現，橫槓只表示他指出的瓶頸。不是影片畫面。</figcaption></figure>
+<p>卡在第二階段，是因為<strong>agent 能做多少，受限於人醒著的時間</strong>：「當你去睡覺、當你在飛機上時，你的 bot 就停止運作了」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=768s" target="_blank" rel="noopener noreferrer">12:48</a>）。他說 Grok Bot 想給人一組可以信任、可以委派的 bot，像數位同事，讓它們對結果負責。他給的理由是分工：今天的 AI 執行力很強，但「不太擅長設定目標、定義目的、創造願景」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=795s" target="_blank" rel="noopener noreferrer">13:15</a>），也不太能帶著好品味做有意義的判斷。</p>
+<p>主持人請他舉一個設計取捨。Peng 說，多數 agent 產品長得差不多：左邊是對話清單，中間是對話，右邊是成果面板（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=825s" target="_blank" rel="noopener noreferrer">13:45</a>）。這種介面很多任務都好用，可是「它有一個假設，就是你仍然坐在駕駛座上」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=841s" target="_blank" rel="noopener noreferrer">14:01</a>）。他說 Grok Bot 想在不知不覺中推人把整件工作交出去。</p>
+<p>他說，所以很多設計選擇是在簡化。科技圈以外的 AI 採用率很低，多數人對業界的術語沒興趣，「像我媽媽從來不知道 SOUL.md 是什麼」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=897s" target="_blank" rel="noopener noreferrer">14:57</a>）。SOUL.md 是 OpenClaw 用來定義 agent 個性的檔案（<a href="https://docs.openclaw.ai/concepts/soul" target="_blank" rel="noopener noreferrer">OpenClaw 文件</a>）。他們把這些收起來，只留少數必要概念，其中之一是給 agent 一個讓人有共鳴的角色：生病打給醫生，不必懂醫療體系；出車禍打給保險業務員，不必懂保險怎麼運作（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=919s" target="_blank" rel="noopener noreferrer">15:19</a>）。</p>
+<p>主持人接著講自己的看法：他認為 ChatGPT 是革命性的產品，但在某些方面把人和 AI 的互動定錯了調，互動不該只是問答（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=970s" target="_blank" rel="noopener noreferrer">16:10</a>）；要等人來提問就太遲了，「因為信不信由你，我們人類最缺乏的能力就是提問」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=991s" target="_blank" rel="noopener noreferrer">16:31</a>）。</p>
+<h2 id="sec-7">Grok Bot 怎麼做出來：設計師親手做約 5%</h2>
+<p>主持人先拋出一則傳聞：Grok Bot 是兩三個人、或許最多三到五個人在四週內設計出來的，他問是不是真的（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1043s" target="_blank" rel="noopener noreferrer">17:23</a>）。Peng 沒有回應人數，只說 Grok Bot 一開始是內部原型，得到很強的 PMF（產品市場契合，意思是做出來的東西真的有人要），「然後團隊差不多在 1 個月內就做完了」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1067s" target="_blank" rel="noopener noreferrer">17:47</a>）。</p>
+<p>Peng 說，他認為這個變化同時發生在產品和做產品的過程裡，團隊裡很多工程師、PM、設計師都非常熱衷用 agent（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1098s" target="_blank" rel="noopener noreferrer">18:18</a>）。用了多少 agent，他說很難量化。他能說的是自己的做法：「Grok Bot 大約有 5% 的設計是我手動完成的」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1126s" target="_blank" rel="noopener noreferrer">18:46</a>）。<strong>他定義關鍵畫面和整套系統，再讓 agent 擴展到每一個畫面</strong>；他在 Peter Yang 的訪談也說自己做前 5%（<a href="https://creatoreconomy.so/p/grok-bot-team-14-best-bots-peng-zheng-lauren-tan" target="_blank" rel="noopener noreferrer">Behind the Craft</a>）。</p>
+<p>他說自己不再手動做每個畫面，改在更高一層想什麼是對的典範、有哪些元件，以及間距、顏色、字體的規則（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1143s" target="_blank" rel="noopener noreferrer">19:03</a>）。把這些整理好、和 agent 一起把規則定下來，他說要從 1 擴展到 10 就容易多了（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1163s" target="_blank" rel="noopener noreferrer">19:23</a>）。</p>
+<p>延伸閱讀：本專案的 <a href="https://lushinshang.github.io/grok-bot-lightcone/" target="_blank" rel="noopener noreferrer">Grok Bot 團隊談怎麼做產品</a>、<a href="https://lushinshang.github.io/grok-bot-qa-lauren-tan/" target="_blank" rel="noopener noreferrer">Grok Bot 工程師 Lauren Tan 的問答</a>。</p>
+<h2 id="sec-8">活在自己的產品裡：Joey 說先怪自己</h2>
+<p>主持人請 Joey 解釋他私下提過的說法：做 agent 最好的方式是活在 agent 裡（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1201s" target="_blank" rel="noopener noreferrer">20:01</a>）。</p>
+<p>Joey 說 Harvey 早期的人多半有法律背景。團隊變大後，懂法律的人忙著做法律培訓，沒有自己用產品；工程師又不太會用法律產品（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1223s" target="_blank" rel="noopener noreferrer">20:23</a>）。有 bug 時，自己感受不到，要等警報響或客戶回報（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1252s" target="_blank" rel="noopener noreferrer">20:52</a>）；他說 Harvey 以隱私為優先、不記錄任何客戶資訊，客戶只說壞了，還是很難除錯。</p>
+<p>他說解法是自己用。他們試著用 Harvey 處理更多日常工作，就算它是法律產品；<strong>光是接上 Gmail、Slack，讓它做摘要、主動提醒該做什麼，大家就發現易用性、可靠度、延遲的問題</strong>。他說，這就是他講的活在產品裡（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1308s" target="_blank" rel="noopener noreferrer">21:48</a>）。</p>
+<p>他今年也開始在公司內部做 agent，也可能試著把開源模型用在內部工作上，例如寫程式、設計、產品管理，甚至資料問題（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1317s" target="_blank" rel="noopener noreferrer">21:57</a>）。他說 Harvey 內部團隊之間也不是百分之百透明，和客戶的組織很像；做了內部 agent，才知道怎麼替自己、也替客戶設計記憶的架構。</p>
+<p>後來內部 agent 併進 Harvey 的產品，他們現在能用自己的資料看 log 和執行軌跡除錯。他的結論是「別怪使用者，先怪你自己」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1398s" target="_blank" rel="noopener noreferrer">23:18</a>）。主持人把它叫做 dogfooding，意思是自己用自己的產品；他說這不只是在產品上，也在架構上（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1404s" target="_blank" rel="noopener noreferrer">23:24</a>）。</p>
+<h2 id="sec-9">整家公司一起改：Peter 說一年前卡在人的想法</h2>
+<p>Peter 舉自己最熟的例子：CREAO 也用自家的 harness（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1444s" target="_blank" rel="noopener noreferrer">24:04</a>）。他說從中學到的是，很多公司只在一個職能導入 AI，例如只給工程師寫程式的 AI 工具；他舉例說，過去一位工程師一個月提 1 個 PR，現在一天能提 10 到 100 個（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1489s" target="_blank" rel="noopener noreferrer">24:49</a>）。PR（pull request）是工程師提交一批程式修改請人審查的單位。</p>
+<p>他認為這樣不夠。要把公司變成 AI 原生公司，就不能只改一個職能，得把整個團隊從頭重建（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1501s" target="_blank" rel="noopener noreferrer">25:01</a>）。理由是<strong>瓶頸會移動</strong>：只提升工程團隊，瓶頸就跑到 PM 和設計團隊，「那你大概只能把公司的表現提升 10%、20%」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1543s" target="_blank" rel="noopener noreferrer">25:43</a>）；所有職能一起改，效果疊加起來，他說開發產品能有 10 倍、100 倍的效率。</p>
+<figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/fig-company-zh-mobile.svg"><img src="images/fig-company-zh.svg" alt="Peter Pang 的說法，不是量測結果。左邊只改一個職能：只有工程亮起，瓶頸跑到 PM 與設計，大概 10%–20%。右邊整個公司一起改：三格都亮，10 倍、100 倍。" width="960" height="540" loading="lazy" style="--ar-d:960/540;--ar-m:540/880" tabindex="0" role="button" aria-label="放大圖片：Peter Pang 的說法，不是量測結果。左邊只改一個職能：只有工程亮起，瓶頸跑到 PM 與設計，大概 10%–20%。右邊整個公司一起改：三格都亮，10 倍、100 倍。"></picture><figcaption>數字是 Peter Pang 在台上的說法，不是量測結果；畫法是本文整理。不是影片畫面。</figcaption></figure>
+<p>主持人說，新公司容易這樣做，已有 100 人、1,000 人的公司要一夜改掉文化和流程幾乎不可能（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1614s" target="_blank" rel="noopener noreferrer">26:54</a>）。</p>
+<p>Peter 說，如果一年前問他，他會說最大的阻礙是人的思維，因為當時 AI 還不夠強，很多人不相信要以 AI 為先（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1651s" target="_blank" rel="noopener noreferrer">27:31</a>）。他說今年初、他想是從 Opus 4.5 開始，基礎模型的能力有了顯著的改變，過去做不到的事現在做得到（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1669s" target="_blank" rel="noopener noreferrer">27:49</a>）。<strong>模型改版是一週內的事</strong>，「但如果你想改變人們的思維，需要花上幾個月的時間才能達成共識」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1692s" target="_blank" rel="noopener noreferrer">28:12</a>）。</p>
+<p>他也警告，競爭對手的創辦人可能比你更清楚這件事、轉型更快（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1708s" target="_blank" rel="noopener noreferrer">28:28</a>）。</p>
+<p>他說現在很多公司想把 agent 部署到每個職能，可能先把本機 agent 放進虛擬機器丟上雲，很快發現這也許不是最好的做法，於是可能考慮自己招團隊從頭做基礎設施。他認為這也不是對的思維，因為已經有很多公司在做執行環境、記憶、檔案系統（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1771s" target="_blank" rel="noopener noreferrer">29:31</a>）。他的建議是，應用層的公司「應該專注於自己的智慧與領域知識，並盡可能利用現有的基礎設施」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1786s" target="_blank" rel="noopener noreferrer">29:46</a>），否則會浪費時間重新發明已經存在的東西。</p>
+<p>主持人把這段整理成在某些層面上思維才是瓶頸（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1803s" target="_blank" rel="noopener noreferrer">30:03</a>），並說 Gen 的行銷長向他要 Instinct 的邀請碼、自己裝來用，非技術背景的人用了才相信（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1816s" target="_blank" rel="noopener noreferrer">30:16</a>）；Instinct 是一款個人助理，Fortune 9 月底的報導寫它採邀請制（<a href="https://fortune.com/2026/09/30/noah-shinn-instinct-ai-assistant-meta-muse-alexandr-wang-tech-series-c-ai-agent-mark-zuckerberg/" target="_blank" rel="noopener noreferrer">Fortune</a>）。</p>
+<h2 id="sec-10">資料留在誰手上、小模型夠不夠用</h2>
+<h3>主持人的論點：消費者想把提示詞留在本機</h3>
+<p>主持人先介紹自家的 AI 瀏覽器 Norton Neo 與 Norton Family Assistant（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1856s" target="_blank" rel="noopener noreferrer">30:56</a>），再講自己的論點：企業裡的提示詞都屬於公司，企業方案可以看、可以一再拿來評估；消費者則不希望任何提示詞被看見，最好留在自己的電腦上（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1896s" target="_blank" rel="noopener noreferrer">31:36</a>）。他也說，300 億參數的模型跑在 32GB 的機器上還是勉強，「32 GB 的機器依然不是一般消費者的筆電」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1940s" target="_blank" rel="noopener noreferrer">32:20</a>）。</p>
+<h3>Bill：資料的主人不想交出去</h3>
+<p>Bill 先從企業講：員工把資料送到企業雲端沒問題，但企業自己不想把資料送上雲端（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1954s" target="_blank" rel="noopener noreferrer">32:34</a>）。他說 Harvey 大概有切身體會，客戶會擔心，把訴訟文件全送上公有雲，天曉得 OpenAI 和 Anthropic 會不會拿去訓練（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1965s" target="_blank" rel="noopener noreferrer">32:45</a>）。他的概括是「凡是擁有知識或擁有資料的人，都不想把它交出去」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1988s" target="_blank" rel="noopener noreferrer">33:08</a>）：<strong>企業不想交出自己的 SOP 和內部文件，消費者不想交出銀行資訊和對話</strong>。他認為很多企業正走向私有部署，在辦公室放 AI 主機、AI 工作站，甚至買 AI PC。</p>
+<p>他同意 32GB 的機器還不是給一般消費者的，很多科技愛好者會買。他舉的數字是 2026 年 AI PC 約賣 1.43 億台、明年 1.65 億台，成長不到 20%，遠比不上資料中心（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2034s" target="_blank" rel="noopener noreferrer">33:54</a>）。他說原因是 AI PC 上沒有足夠的東西在跑（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2049s" target="_blank" rel="noopener noreferrer">34:09</a>），並說 Microsoft 那波 Copilot PC 有九成五的負載還在雲端，這是他的說法（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2053s" target="_blank" rel="noopener noreferrer">34:13</a>）。</p>
+<h3>Bill：小模型和前沿模型的距離在縮短</h3>
+<p>Bill 說他們訓練的模型大約到了 Luna 等級的能力，而大多數日常任務他認為大概需要介於 Luna 和 Terra 之間的能力就夠了（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2068s" target="_blank" rel="noopener noreferrer">34:28</a>）。Luna 與 Terra 是 OpenAI 的模型分級：Sol 是旗艦，Terra 是日常工作用的中階，Luna 最省成本（<a href="https://openai.com/index/gpt-5-6/" target="_blank" rel="noopener noreferrer">OpenAI</a>）；台上沒有人說是哪一代。</p>
+<p>他用時間差說明：兩年前 300 億參數的模型和前沿模型比，差距大約是兩到三年（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2089s" target="_blank" rel="noopener noreferrer">34:49</a>）。他舉了一個 27B 的開源模型當例子（同場的矽谷101 中文字幕版標為 Qwen3.8-27B），說它和前沿模型的差距大約是 6 個月，前沿模型和開源小模型之間的時間差大幅縮短（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2117s" target="_blank" rel="noopener noreferrer">35:17</a>）。外界的數字不一，而且談的是最強的開放權重模型（參數公開、可以自己部署和微調），不是 27B 這種小模型：Epoch AI 2026 年 5 月說平均落後前沿封閉模型約 4 個月（<a href="https://epoch.ai/data-insights/open-closed-eci-gap" target="_blank" rel="noopener noreferrer">Epoch AI</a>），Stanford AI Index 2026 說 2026 年 3 月最強封閉模型領先 3.3%，比 2024 年 8 月的 0.5% 大（<a href="https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance" target="_blank" rel="noopener noreferrer">Stanford HAI</a>）。</p>
+<p>他的預期是，大概在未來兩年內，每個消費者手上都會有一台裝置，很可能是手機，算力足以跑相當於今天 Luna 到 Terra 水準的模型（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2127s" target="_blank" rel="noopener noreferrer">35:27</a>）。</p>
+<p>主持人問，既然如此，Anthropic、OpenAI 這些大廠為什麼不把資源放在小模型（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2145s" target="_blank" rel="noopener noreferrer">35:45</a>）？Bill 說這在某種程度上違背了大廠的商業模式（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2166s" target="_blank" rel="noopener noreferrer">36:06</a>）。他打比方：假如他是 Anthropic，正在做 5 兆參數的模型、租下所有 GPU，卻有人要他把資源拿去做小模型、讓別人去賣硬體，這不合他的生意。他認為大廠會越做越大，去解核融合、癌症、重大數學難題，那才是該用全部算力回答的「下一個 10 兆美元的問題」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2215s" target="_blank" rel="noopener noreferrer">36:55</a>）。<strong>5 兆參數和 10 兆美元都是他的比方，不是統計。</strong></p>
+<p>他最後提到一項研究，說下週會發部落格（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2238s" target="_blank" rel="noopener noreferrer">37:18</a>）：小模型的參數其實沒被用滿；做合成實驗會發現，光改預訓練（模型最初大量讀資料學習的階段）的資料分布，同樣參數量的小模型記住事實的效率能提高 10 倍，更不用說後訓練（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2241s" target="_blank" rel="noopener noreferrer">37:21</a>）。</p>
+<p>主持人接話時提到一則傳聞：一家前沿實驗室下週三要首次路演（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2291s" target="_blank" rel="noopener noreferrer">38:11</a>；路演是上市前向投資人推銷股票的行程）。他也把 Bill 的話轉述成小模型兩年內會到 Luna 的能力。</p>
+<p>Bill 立刻修正：「我認為在小模型上我們已經達到 Luna 的階段了」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2314s" target="_blank" rel="noopener noreferrer">38:34</a>）。他說微調得當，Pokee 的 Isaac 模型在某些情境下能達到甚至超過 Luna。這是他對自家模型的說法。</p>
+<p>主持人說這不是主流觀點，但他個人相信 Luna 很強，自己大部分時間都用 Luna，覺得自己 70% 的事不需要比 Luna 更強的模型（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2332s" target="_blank" rel="noopener noreferrer">38:52</a>）。</p>
+<h3>Peter 說：九成五以上的流量改走開放權重模型</h3>
+<p>主持人轉向 Peter，說 Peter 私下跟他講過前沿模型的報酬遞減（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2343s" target="_blank" rel="noopener noreferrer">39:03</a>）。Peter 說，他認為過去幾個月 CREAO 觀察到模型進步帶給 agent 表現的報酬在遞減（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2358s" target="_blank" rel="noopener noreferrer">39:18</a>）。他舉自家流量：兩個月前大部分流量走前沿模型（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2375s" target="_blank" rel="noopener noreferrer">39:35</a>）；他說現在超過 95% 的流量走他們自行部署（他的用詞是 self-served）的開放權重模型，是一個 flash 模型（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2381s" target="_blank" rel="noopener noreferrer">39:41</a>）。這是他的自述。他說換模型時也盯著完成任務需要的輪數與任務品質，結果「我們看到那裡有很小的退步，這對我們的留存和使用者轉換都沒有影響」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2405s" target="_blank" rel="noopener noreferrer">40:05</a>）。</p>
+<p>他的結論有保留：他同意 Bill 說的，大廠需要解大問題；但他認為大多數日常任務，不管是個人助理還是公司流程，現在的小模型多數時候已經能處理（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2422s" target="_blank" rel="noopener noreferrer">40:22</a>）。<strong>兩人說的都是日常任務夠用，沒有說前沿模型沒用</strong>；Peter 談的是他說的自行部署模型，沒有談本機。</p>
+<p>收尾時，主持人把 Bill 說成會交出和 Luna 一樣好的本機 AI，連兩年都不用等（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2767s" target="_blank" rel="noopener noreferrer">46:07</a>）。Bill 又修正一次：他認為兩年內大約 100 億參數的模型能達到 Luna 的能力，而且就在手機上（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2787s" target="_blank" rel="noopener noreferrer">46:27</a>）。主持人最後提到前沿模型的報酬遞減，說下週三看這場「2 兆美元的 IPO 路演」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2810s" target="_blank" rel="noopener noreferrer">46:50</a>）會很有意思。這是他說的傳聞，金額也是他說的。</p>
+<h2 id="sec-11">砍功能，以及使用者要看多少過程</h2>
+<p>主持人說最後一題要問 Peng：他在 Elon Musk 的公司學到什麼，Musk 是講第一性原理的人（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2453s" target="_blank" rel="noopener noreferrer">40:53</a>）。第一性原理是從最基本的事實往上推，不靠類比。Peng 說他最大的收穫正是這個（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2481s" target="_blank" rel="noopener noreferrer">41:21</a>）：做一件事不要只因為大家都在做。他說團隊的出貨文化好，產品上線前砍掉大量功能，到現在還在不斷移除功能、重新想問題該怎麼界定（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2494s" target="_blank" rel="noopener noreferrer">41:34</a>）。</p>
+<p>他的例子是 agent 用來做事的那台電腦。剛上線時，看著 agent 在自己的電腦上一步步完成任務，是很神奇的時刻；但長期來看，電腦只是 agent 能用的工具之一（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2511s" target="_blank" rel="noopener noreferrer">41:51</a>）。他問：這樣做是把人拉回工作，還是把人從工作中抽離、讓他們委派出去？他的答案是「不需要一直盯著那台小電腦看」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2536s" target="_blank" rel="noopener noreferrer">42:16</a>），所以稍微淡化了它。</p>
+<p>主持人問，這樣跳得太前面，人們會不會一時消化不了（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2550s" target="_blank" rel="noopener noreferrer">42:30</a>）？Peng 說使用者研究的結果違反直覺：他猜多數人以為資訊給得越多，使用者越有信心，但「人們不需要看到每一件事」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2578s" target="_blank" rel="noopener noreferrer">42:58</a>），他們只需要能信任 agent、建立信心。他說這是微妙的平衡（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2590s" target="_blank" rel="noopener noreferrer">43:10</a>）。</p>
+<p>他說適當的量，大概是讓使用者知道 agent 在做事、方向正確。<strong>送出提示詞那一刻，介面要幫人決定該等結果，還是先去做別的事</strong>。所以他們做了一個會動的擬人化虛擬形象，讓人知道 bot 在做什麼，而沒有再加一個狀態指示燈（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2629s" target="_blank" rel="noopener noreferrer">43:49</a>）。</p>
+<p>主持人把這段聽成人們不想看每一步（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2651s" target="_blank" rel="noopener noreferrer">44:11</a>），Peng 說要看情況（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2658s" target="_blank" rel="noopener noreferrer">44:18</a>）：專業開發者在 IDE（寫程式用的整合開發環境）裡工作，這些資訊幾乎都有用；只想把文件轉成另一種格式的知識工作者，只要知道方向對、怎麼避免出錯。</p>
+<p>Joey 接著說 Harvey 的情況很像。他說一開始 Harvey 把所有思考軌跡和引用出處都顯示出來，他們追蹤使用者怎麼點開這些內容，看律師是不是在檢查 agent 有沒有照律師的方式思考（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2689s" target="_blank" rel="noopener noreferrer">44:49</a>）。模型變好、信任提高後，律師少點開中間步驟，反而更放心把產出的文件匯出分享。</p>
+<aside class="note"><p>重點：他說 Harvey 主要的 agent 介面大概每 3 個月就會改一次，因為人們越來越信任 agent，「昨天行得通的產品今天就行不通了」（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2733s" target="_blank" rel="noopener noreferrer">45:33</a>）。</p></aside>
+<h2 id="sec-12">四個答案放在一起看</h2>
+<p>以下是本文的整理，不是台上的結論。</p>
+<figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/fig-layers-zh-mobile.svg"><img src="images/fig-layers-zh.svg" alt="本文整理的分層圖。由上到下：組織與信任（Joey：信任與耐心）、產品介面（Peng：人還在迴圈裡）、harness 與基礎設施（Peter：雲端的底層要重做）、模型（Bill：本機的記憶體與算力）。" width="960" height="540" loading="lazy" style="--ar-d:960/540;--ar-m:540/780" tabindex="0" role="button" aria-label="放大圖片：本文整理的分層圖。由上到下：組織與信任（Joey：信任與耐心）、產品介面（Peng：人還在迴圈裡）、harness 與基礎設施（Peter：雲端的底層要重做）、模型（Bill：本機的記憶體與算力）。"></picture><figcaption>四個答案是與談人在台上說的；分成四層是本文的整理，不是排名，台上沒有人這樣分。不是影片畫面。</figcaption></figure>
+<p>把 agent 由下往上拆成模型、harness 與基礎設施、產品介面、組織與信任四層，四位來賓的第一個答案各落在一層：Bill 談模型在有限的記憶體裡跑不跑得動，Peter 談 agent 在雲端穩不穩，Peng 談介面讓不讓人放手，Joey 談客戶肯不肯交出資料。</p>
+<p>有幾處在講同一件事。Joey 說 Harvey 的客戶從一些文件開始，他也舉個人助理當例子：先授權它買 5 美元、100 美元、1,000 美元的東西。Peng 說使用者需要能信任 agent，不需要看到每個細節；Joey 也說使用者越來越少點開中間步驟。Joey 的隱私和 Bill 的資料不外送，都在問資料在誰手上，只是 Joey 靠服務承諾，Bill 想靠把模型留在本機。</p>
+<p>也有張力。Peter 認為雲端 agent 的基礎設施得從底層重做（他主張交給做基礎設施的公司），Bill 預期很多 agent 任務可以在本機算完。兩人都說小模型日常夠用，但 Bill 談的是能力水準，Peter 談的是自家流量，兩邊都是自述。</p>
+<p>主持人在收尾說 Joey 講的瓶頸是信任，不是 harness、記憶或上下文（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2760s" target="_blank" rel="noopener noreferrer">46:00</a>）。這是主持人的歸納；<strong>Peter 和 Bill 都沒有說他們談的那幾層已經不是問題。</strong></p>
+<p>主持人最後說，他 2020 年夏天和矽谷101 的主播泓君錄 podcast（<a href="https://sv101.fireside.fm/23" target="_blank" rel="noopener noreferrer">第 23 集</a>，節目頁以他的中文名<a href="https://www.36kr.com/p/1721979142145" target="_blank" rel="noopener noreferrer">徐皞</a>列為嘉賓）時，就主張 GPT 技術會改變人類的軌跡（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2828s" target="_blank" rel="noopener noreferrer">47:08</a>）；他說未來五年 AI 會帶來很大的改變（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2885s" target="_blank" rel="noopener noreferrer">48:05</a>），相信大家會看到大量的數位員工與個人助理，不管是不是來自他自家的 Norton（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2894s" target="_blank" rel="noopener noreferrer">48:14</a>）。</p>
+<h2 id="sec-13">可以馬上做的事</h2>
+<p>多數來自台上某人的說法；標明本文的建議者，是本文的延伸。</p>
+<h3>做 agent 產品的工程師與設計師</h3>
+<ol class="takeaways"><li><strong>先用自己的產品做日常工作，記下卡住的地方</strong>。出處：Joey 的說法。</li><li>設計介面前，先看使用者做的是哪一類工作：專業開發者幾乎每一步資訊都有用，只想把文件轉成另一種格式的人，只要知道方向對、怎麼避免出錯。出處：Peng 的說法。</li><li>換模型時，盯著完成任務的輪數與品質，再看留存和使用者轉換。出處：Peter 的做法。</li></ol>
+<h3>帶團隊導入 AI 的主管</h3>
+<ol class="takeaways"><li>不要只給工程師 AI 工具；只改一個職能，瓶頸會跑到 PM 和設計。出處：Peter 的說法。</li><li>列出一件工作從需求到上線會經過哪些角色，讓每個角色都試用 agent，包括非技術背景的同事。出處：本文的建議，參考主持人說的行銷長例子。</li><li>應用層的公司先用現成的 agent 基礎設施，人力放在領域知識上。出處：Peter 的建議；他自己賣基礎設施，選型時多比較幾家是本文的建議。</li></ol>
+<h3>一般知識工作者</h3>
+<ol class="takeaways"><li>交辦 agent 時，目標由你來定，並寫清楚怎樣的結果可以接受。出處：Peng 認為 AI 擅長執行、不太擅長設定目標；寫清楚可接受的結果是本文的建議。</li><li>授權從小額開始，再慢慢放寬。出處：Joey 舉的個人助理例子，先授權它買 5 美元、100 美元、1,000 美元的東西。</li><li>要交出敏感資料前，先讀服務的官方安全頁怎麼寫，不只聽口頭說法。出處：本文的建議。</li></ol>
+<p>延伸閱讀：想先弄懂 harness 是什麼，可以讀本專案的 <a href="https://lushinshang.github.io/ai_harness_crash_course/" target="_blank" rel="noopener noreferrer">AI harness 入門</a>；想看 agent 長時間在背景工作是什麼樣子，可以讀 <a href="https://lushinshang.github.io/cs146s-always-on-agents/" target="_blank" rel="noopener noreferrer">CS146S 常駐 agent 講座</a>。</p>
+<h2 id="sec-14">與談人說法與公開紀錄的落差</h2>
+<p>以下 8 項，每項是台上的說法對照公開紀錄。</p>
+<ol class="takeaways"><li>Peter 說模型能力的大變化是今年初、他想是從 Opus 4.5 開始（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1669s" target="_blank" rel="noopener noreferrer">27:49</a>）；Opus 4.5 是 2025 年 11 月 24 日發布的（<a href="https://www.anthropic.com/news/claude-opus-4-5" target="_blank" rel="noopener noreferrer">Anthropic</a>），和他說的今年初只差一兩個月。</li><li>Bill 說和 Qualcomm 展示的是 300 多億參數的模型（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=396s" target="_blank" rel="noopener noreferrer">06:36</a>）；Qualcomm 的文章沒寫參數量，Pokee 官網目前列出的型號是 Pokee-Isaac 28B，也就是 280 億參數（<a href="https://pokee.ai/" target="_blank" rel="noopener noreferrer">pokee.ai</a>）。</li><li>Bill 說用 Pokee，AI PC 上的上下文能到 200K token（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=476s" target="_blank" rel="noopener noreferrer">07:56</a>），這和 Qualcomm 文章寫的能在裝置上維持數十萬 token 上下文是同一量級（<a href="https://www.qualcomm.com/news/onq/2026/08/agentic-ai-apps-snapdragon-x-series" target="_blank" rel="noopener noreferrer">Qualcomm</a>）。他說的 AI PC 速度（預填充每秒超過 1,000 token、解碼每秒 20 token）和資料中心大約 5 倍的吞吐量，Pokee 的技術報告裡沒有；報告只列了單張 B200 GPU 上的速度，並寫明各晶片的數字要等硬體廠商同意才公布（<a href="https://pokee.ai/research/pokee-isaac-28b.pdf" target="_blank" rel="noopener noreferrer">技術報告</a>）。</li><li>Bill 說 2026 年 AI PC 約 1.43 億台、明年 1.65 億台、成長不到 20%（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2034s" target="_blank" rel="noopener noreferrer">33:54</a>）。1.43 億對得上 Gartner 2025 年 8 月對 2026 年的預測（<a href="https://cxotoday.com/press-release/gartner-says-ai-pcs-will-represent-31-of-worldwide-pc-market-by-the-end-of-2025/" target="_blank" rel="noopener noreferrer">Gartner 新聞稿（cxotoday 轉載）</a>）；<strong>1.65 億沒有出處</strong>，最接近的是 IDC 2024 年預測 2027 年超過 1.67 億台（<a href="https://www.idc.com/resource-center/press-releases/idc-forecasts-artificial-intelligence-pcs-to-account-for-nearly-60-of-all-pc-shipments-by-2027/" target="_blank" rel="noopener noreferrer">IDC</a>）；Gartner 2026 年 2 月說 AI PC 採用到 2027 年都會放緩，方向和他說的成長有限相符（<a href="https://gcom.pdo.aws.gartner.com/en/newsroom/press-releases/2026-02-26-gartner-says-surging-memory-costs-will-reduce-global-pc-and-smartphone-shipments-in-2026" target="_blank" rel="noopener noreferrer">Gartner</a>）。</li><li>Bill 說下週會發部落格談記憶效率提高 10 倍的研究（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2238s" target="_blank" rel="noopener noreferrer">37:18</a>）；截至 2026 年 11 月 29 日，Pokee 官網沒有這篇文章（<a href="https://pokee.ai/" target="_blank" rel="noopener noreferrer">pokee.ai</a>）。</li><li>Grok Bot 多快做出來：主持人說的是傳聞，四週、或許最多三到五人（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1043s" target="_blank" rel="noopener noreferrer">17:23</a>）；Lenny&#x27;s Newsletter 訪問參與孵化並做出 Grok Bot 的 Roman Ugarte，簡介寫的是四週做出內部版、再三週公開上線，人數沒有公開說法（<a href="https://www.lennysnewsletter.com/p/how-we-built-grok-bot-in-a-month" target="_blank" rel="noopener noreferrer">Lenny&#x27;s Newsletter</a>）。</li><li>Joey 說 Harvey 不記錄任何客戶資訊（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=1260s" target="_blank" rel="noopener noreferrer">21:00</a>）；Harvey 安全頁寫的是不拿客戶資料訓練模型、要求模型供應商零資料保留、客戶可自訂保留期限，沒有不記錄的字句（<a href="https://www.harvey.ai/security" target="_blank" rel="noopener noreferrer">Harvey</a>）。</li><li>主持人說傳聞一家前沿實驗室下週三路演、是 2 兆美元的 IPO（<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2291s" target="_blank" rel="noopener noreferrer">38:11</a>、<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY&amp;t=2810s" target="_blank" rel="noopener noreferrer">46:50</a>），他沒說是哪一家。本文推斷他指的是後來走到路演的 Anthropic：大會在 10 月 10 日，Anthropic 在 10 月 26 日送件（<a href="https://www.anthropic.com/news/s1-sec" target="_blank" rel="noopener noreferrer">Anthropic</a>）、11 月 10 日週二開始路演（<a href="https://www.anthropic.com/news/roadshow-launch" target="_blank" rel="noopener noreferrer">Anthropic</a>）、11 月 18 日定價每股 83 美元（<a href="https://www.anthropic.com/news/anthropic-prices-initial-public-offering" target="_blank" rel="noopener noreferrer">Anthropic</a>）。路演日期和他說的下週三差了約四週，三篇公告也都沒有寫估值，所以這只是推斷。</li></ol>
+<h2 id="sec-15">讀這場圓桌要記得的限制</h2>
+<ul><li>影片由 Norton Neo 頻道上傳，那是主持人任職的 Gen 旗下產品；主持人在台上介紹了自家的 Norton Neo 與 Norton Family Assistant（<a href="https://newsroom.gendigital.com/2026-06-04-Norton-Introduces-Family-Assistant,-the-Secure-AI-Agent-Built-to-Help-Families-Manage-the-Chaos-of-Modern-Parenting-in-the-Digital-Age" target="_blank" rel="noopener noreferrer">Gen</a>）。</li><li>四位來賓各自代表自家產品，<strong>數字多是自述</strong>。Bill 說大廠不做小模型在某種程度上是商業模式使然，他自己就做小模型，Qualcomm 是 Pokee 的投資人（<a href="https://www.geekwire.com/2025/point72-ventures-leads-12m-seed-round-for-a-new-ai-agent-startup-founded-by-ex-meta-manager/" target="_blank" rel="noopener noreferrer">GeekWire</a>）；Peter 建議應用層公司不要自建基礎設施，他的公司就賣這個。</li><li>這是一場約 48 分鐘的圓桌，每人只講了幾分鐘，很多說法是經驗談，沒有附方法或資料。</li><li>英文字幕是 YouTube 機器產生的，只經過一路 AI 聽音校對，沒有人工逐句校對；每句話是誰說的，也是 AI 依線索標註的。</li><li>同場另有<a href="https://www.youtube.com/watch?v=1Ogy04Rv7Wg" target="_blank" rel="noopener noreferrer">矽谷101 頻道的中文字幕版</a>，兩版剪輯長度不同；本文的時間一律指 Norton Neo 版。</li><li>資料截至 2026 年 11 月 29 日。</li></ul>
+<h2 id="sec-16">製作說明：這篇導讀由 AI 模型完成</h2>
+<p>本導讀的分析與撰稿由 AI 模型完成，不是人類分析，也沒有經過人工逐句校稿。整體流程由 Claude Fable 5.2 統籌，各步驟的分工如下：</p>
+<ul><li>聽音校對：英文字幕是 YouTube 機器字幕，由 agy 的 Gemini 4 Hydrogen 聆聽全片（單一路），主控逐筆裁決 441 筆差異、採用 165 筆。聽法有疑問的句子，本文只轉述、不當直接引言。</li><li>說話者：agy 的 Gemini 3.8 Flash 看畫面記下人名條與說話者，Claude Sonnet 依字幕換人記號、聽音紀錄與上下文逐句標註。</li><li>翻譯：逐句中文由 agy 的 Gemini 3.8 Flash 翻譯，五個 Claude Sonnet agent 平行逐章修詞，Claude Opus 5.5 統一審查全部 534 句。</li><li>查證：由 Claude 這一方查核（七位 Claude Sonnet agent 分頭查），主控 Claude Fable 5.2 回到官方頁面逐項複核；提案階段另用 codex（gpt-5.6-sol）查過一輪，只當線索。寫成確定語氣的名稱、日期、數字，都以主控實際開到的頁面為準，來源等級標在來源清單；定稿後另由一個 Claude Sonnet agent 把文中的外部連結逐一重新打開核對；只有台上口述的，寫成他說。</li><li>背景框架：分層的整理參考 Claude Sonnet 寫的備忘。</li><li>撰稿：Claude Opus 5.5 依逐句稿、說話者標註與查證紀錄撰寫。</li><li>審稿：兩位獨立審稿，Claude Opus 5.5 查事實與歸屬（逐一核對初稿 116 個時間戳的說話者與 24 處引言；定稿是 124 個時間戳、24 處引言），Claude Sonnet 查可讀性。</li><li>修稿與潤稿：Claude Opus 5.5 依審稿意見修稿，並依總編輯準則潤稿、標示重點；之後另有一輪終審與一輪對定稿的事實查核（Claude）。</li><li>圖片：6 組圖全部是 SVG，由 Claude Sonnet 寫程式產生，不是生圖模型畫的；封面是抽象示意圖，不是影片畫面。</li><li>限制：沒有人工逐句校稿；英文字幕只有一路 AI 聽音，每句話是誰說的也是 AI 依線索推斷的。</li></ul>
+<p>完整中文譯本見<a href="translation-zh.html">全文譯本</a>，中英對照可用<a href="player.html">字幕同步播放器</a>。</p>
+<h2 id="sec-17">來源清單</h2>
+<ul class="sources"><li>Neo Show @ Valley101 - Agent War: What&#x27;s Really Holding AI Agents Back?，Norton Neo，2026-10-26 上傳，第一手：<a href="https://www.youtube.com/watch?v=8Q1FQcOBTfY" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=8Q1FQcOBTfY</a></li><li>同場圓桌的中文字幕版，矽谷101，2026-11-28 上傳，第一手：<a href="https://www.youtube.com/watch?v=1Ogy04Rv7Wg" target="_blank" rel="noopener noreferrer">YouTube（矽谷101 頻道）</a></li><li>Alignment 2026 Event Agenda，矽谷101，2026-10-10 至 11 日，官方：<a href="https://sv101.net/event-agenda.html" target="_blank" rel="noopener noreferrer">https://sv101.net/event-agenda.html</a></li><li>Alignment 2026 大會官網，矽谷101，2026-10-10 至 11 日，官方：<a href="https://www.sv101.net/" target="_blank" rel="noopener noreferrer">https://www.sv101.net/</a></li><li>Norton Neo 全球免費上線新聞稿（Howie Xu 職稱），Gen，2025-12-02，官方：<a href="https://newsroom.gendigital.com/2025-12-02-Norton-Neo,-The-Worlds-First-Safe-AI-Native-Browser,-Now-Available-for-Free-Worldwide" target="_blank" rel="noopener noreferrer">https://newsroom.gendigital.com/2025-12-02-Norton-Neo,-The-Worlds-First-Safe-AI-Native-Browser,-Now-Available-for-Free-Worldwide</a></li><li>Howie Xu 作者頁，Zscaler，日期未標，前雇主：<a href="https://www.zscaler.com/author/hxu" target="_blank" rel="noopener noreferrer">https://www.zscaler.com/author/hxu</a></li><li>Norton Introduces Family Assistant，Gen，2026-06-04，官方：<a href="https://newsroom.gendigital.com/2026-06-04-Norton-Introduces-Family-Assistant,-the-Secure-AI-Agent-Built-to-Help-Families-Manage-the-Chaos-of-Modern-Parenting-in-the-Digital-Age" target="_blank" rel="noopener noreferrer">https://newsroom.gendigital.com/2026-06-04-Norton-Introduces-Family-Assistant,-the-Secure-AI-Agent-Built-to-Help-Families-Manage-the-Chaos-of-Modern-Parenting-in-the-Digital-Age</a></li><li>CREAO Careers，CREAO，日期未標，官方：<a href="https://careers.creao.ai/" target="_blank" rel="noopener noreferrer">https://careers.creao.ai/</a></li><li>Pokee AI 種子輪報導（介紹 Zheqing (Bill) Zhu），GeekWire，2025，媒體：<a href="https://www.geekwire.com/2025/point72-ventures-leads-12m-seed-round-for-a-new-ai-agent-startup-founded-by-ex-meta-manager/" target="_blank" rel="noopener noreferrer">https://www.geekwire.com/2025/point72-ventures-leads-12m-seed-round-for-a-new-ai-agent-startup-founded-by-ex-meta-manager/</a></li><li>Joey Wang 作者頁，Harvey，日期未標，官方：<a href="https://www.harvey.ai/blog/author/joey-wang" target="_blank" rel="noopener noreferrer">https://www.harvey.ai/blog/author/joey-wang</a></li><li>How I AI：兩位 SpaceXAI 設計師的工作流程，Lenny&#x27;s Newsletter，2026-09-14，媒體：<a href="https://www.lennysnewsletter.com/p/how-i-ai-how-two-spacexai-designers" target="_blank" rel="noopener noreferrer">https://www.lennysnewsletter.com/p/how-i-ai-how-two-spacexai-designers</a></li><li>Grok Bot，SpaceX Super Intelligence LLC，日期未標，官方：<a href="https://x.ai/bot" target="_blank" rel="noopener noreferrer">https://x.ai/bot</a></li><li>Pokee AI 首頁（Pokee-Isaac 28B），Pokee AI，日期未標，官方：<a href="https://pokee.ai/" target="_blank" rel="noopener noreferrer">https://pokee.ai/</a></li><li>Pokee-Isaac 28B 技術報告，Pokee AI，日期未標，官方：<a href="https://pokee.ai/research/pokee-isaac-28b.pdf" target="_blank" rel="noopener noreferrer">https://pokee.ai/research/pokee-isaac-28b.pdf</a></li><li>Snapdragon X 系列 PC 上的 agent 應用（OnQ 部落格），Qualcomm，2026-08-06，官方：<a href="https://www.qualcomm.com/news/onq/2026/08/agentic-ai-apps-snapdragon-x-series" target="_blank" rel="noopener noreferrer">https://www.qualcomm.com/news/onq/2026/08/agentic-ai-apps-snapdragon-x-series</a></li><li>SOUL.md personality guide，OpenClaw，日期未標，官方：<a href="https://docs.openclaw.ai/concepts/soul" target="_blank" rel="noopener noreferrer">https://docs.openclaw.ai/concepts/soul</a></li><li>GPT-5.6，OpenAI，2026-07-09，官方：<a href="https://openai.com/index/gpt-5-6/" target="_blank" rel="noopener noreferrer">https://openai.com/index/gpt-5-6/</a></li><li>Open models lag state-of-the-art closed models by 4 months，Epoch AI，2026-05-29，研究機構：<a href="https://epoch.ai/data-insights/open-closed-eci-gap" target="_blank" rel="noopener noreferrer">https://epoch.ai/data-insights/open-closed-eci-gap</a></li><li>2026 AI Index Report: Technical Performance，Stanford HAI，2026，研究機構：<a href="https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance" target="_blank" rel="noopener noreferrer">https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance</a></li><li>Grok Bot 團隊訪談（Peng Zheng、Lauren Tan），Behind the Craft with Peter Yang，2026-09-27，媒體：<a href="https://creatoreconomy.so/p/grok-bot-team-14-best-bots-peng-zheng-lauren-tan" target="_blank" rel="noopener noreferrer">https://creatoreconomy.so/p/grok-bot-team-14-best-bots-peng-zheng-lauren-tan</a></li><li>Roman Ugarte 談 Grok Bot 一個月做出來（公開簡介），Lenny&#x27;s Newsletter，2026-09-08，媒體：<a href="https://www.lennysnewsletter.com/p/how-we-built-grok-bot-in-a-month" target="_blank" rel="noopener noreferrer">https://www.lennysnewsletter.com/p/how-we-built-grok-bot-in-a-month</a></li><li>Instinct 創辦人 Noah Shinn 報導，Fortune，2026-09-30，媒體：<a href="https://fortune.com/2026/09/30/noah-shinn-instinct-ai-assistant-meta-muse-alexandr-wang-tech-series-c-ai-agent-mark-zuckerberg/" target="_blank" rel="noopener noreferrer">https://fortune.com/2026/09/30/noah-shinn-instinct-ai-assistant-meta-muse-alexandr-wang-tech-series-c-ai-agent-mark-zuckerberg/</a></li><li>Claude Opus 4.5 發布文，Anthropic，2025-11-24，官方：<a href="https://www.anthropic.com/news/claude-opus-4-5" target="_blank" rel="noopener noreferrer">https://www.anthropic.com/news/claude-opus-4-5</a></li><li>AI PC 出貨預測新聞稿（cxotoday 全文轉載），Gartner，2025-08，官方新聞稿的轉載：<a href="https://cxotoday.com/press-release/gartner-says-ai-pcs-will-represent-31-of-worldwide-pc-market-by-the-end-of-2025/" target="_blank" rel="noopener noreferrer">https://cxotoday.com/press-release/gartner-says-ai-pcs-will-represent-31-of-worldwide-pc-market-by-the-end-of-2025/</a></li><li>記憶體漲價與 2026 年 PC 出貨新聞稿，Gartner，2026-02-26，官方：<a href="https://gcom.pdo.aws.gartner.com/en/newsroom/press-releases/2026-02-26-gartner-says-surging-memory-costs-will-reduce-global-pc-and-smartphone-shipments-in-2026" target="_blank" rel="noopener noreferrer">https://gcom.pdo.aws.gartner.com/en/newsroom/press-releases/2026-02-26-gartner-says-surging-memory-costs-will-reduce-global-pc-and-smartphone-shipments-in-2026</a></li><li>AI PC 出貨預測新聞稿，IDC，2024-02-07，官方：<a href="https://www.idc.com/resource-center/press-releases/idc-forecasts-artificial-intelligence-pcs-to-account-for-nearly-60-of-all-pc-shipments-by-2027/" target="_blank" rel="noopener noreferrer">https://www.idc.com/resource-center/press-releases/idc-forecasts-artificial-intelligence-pcs-to-account-for-nearly-60-of-all-pc-shipments-by-2027/</a></li><li>Security，Harvey，日期未標，官方：<a href="https://www.harvey.ai/security" target="_blank" rel="noopener noreferrer">https://www.harvey.ai/security</a></li><li>Anthropic S-1 公告，Anthropic，2026-10-26，官方：<a href="https://www.anthropic.com/news/s1-sec" target="_blank" rel="noopener noreferrer">https://www.anthropic.com/news/s1-sec</a></li><li>Anthropic 路演公告，Anthropic，2026-11-10，官方：<a href="https://www.anthropic.com/news/roadshow-launch" target="_blank" rel="noopener noreferrer">https://www.anthropic.com/news/roadshow-launch</a></li><li>Anthropic IPO 定價公告，Anthropic，2026-11-18，官方：<a href="https://www.anthropic.com/news/anthropic-prices-initial-public-offering" target="_blank" rel="noopener noreferrer">https://www.anthropic.com/news/anthropic-prices-initial-public-offering</a></li><li>矽谷101 第 23 集〈人工智能又一里程碑式突破，GPT-3红了〉，矽谷101，2020-07-24，官方：<a href="https://sv101.fireside.fm/23" target="_blank" rel="noopener noreferrer">https://sv101.fireside.fm/23</a></li><li>〈关于企业级服务投资，你应该找不到比这更好的干货了〉（文中寫「徐皞(Howie Xu)」），36氪轉載，2017-11-06，媒體：<a href="https://www.36kr.com/p/1721979142145" target="_blank" rel="noopener noreferrer">https://www.36kr.com/p/1721979142145</a></li><li>延伸閱讀：Grok Bot 團隊談怎麼做產品，本專案：<a href="https://lushinshang.github.io/grok-bot-lightcone/" target="_blank" rel="noopener noreferrer">https://lushinshang.github.io/grok-bot-lightcone/</a></li><li>延伸閱讀：Grok Bot 工程師 Lauren Tan 的問答，本專案：<a href="https://lushinshang.github.io/grok-bot-qa-lauren-tan/" target="_blank" rel="noopener noreferrer">https://lushinshang.github.io/grok-bot-qa-lauren-tan/</a></li><li>延伸閱讀：AI harness 入門，本專案：<a href="https://lushinshang.github.io/ai_harness_crash_course/" target="_blank" rel="noopener noreferrer">https://lushinshang.github.io/ai_harness_crash_course/</a></li><li>延伸閱讀：CS146S 常駐 agent 講座，本專案：<a href="https://lushinshang.github.io/cs146s-always-on-agents/" target="_blank" rel="noopener noreferrer">https://lushinshang.github.io/cs146s-always-on-agents/</a></li></ul>
+</article></main>
+<footer>
+<p>本頁為對 Norton Neo 頻道影片〈Neo Show @ Valley101 - Agent War: What&#x27;s Really Holding AI Agents Back?〉的非官方導讀，影片版權屬原權利人。本導讀的分析與撰稿由 AI 模型完成，不是人類分析，也沒有經過人工逐句校稿；英文字幕是 YouTube 機器字幕，經單一路 AI 聽音校對，未經人工逐句校對，說話者由 AI 依線索標註。聽音校對、翻譯、查證、審稿、潤稿與製圖的模型分工見文末〈製作說明〉。內容資料截至 2026-11-29。</p>
+</footer>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大檢視"><button type="button" aria-label="關閉放大檢視">關閉（Esc）</button><img src="" alt=""></div>
+<script>
+(function(){
+  var box=document.getElementById('lightbox'), big=box.querySelector('img'), btn=box.querySelector('button'), last=null;
+  function open(img){last=img;big.src=img.currentSrc||img.src;big.alt=img.alt;box.classList.add('is-open');btn.focus();}
+  function close(){box.classList.remove('is-open');big.removeAttribute('src');if(last){last.focus();}}
+  document.querySelectorAll('figure img').forEach(function(img){
+    img.addEventListener('click',function(){open(img);});
+    img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img);}});
+  });
+  box.addEventListener('click',function(e){if(e.target===box||e.target===btn){close();}});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('is-open'))return;
+    if(e.key==='Escape'){close();}
+    if(e.key==='Tab'){e.preventDefault();btn.focus();}
+  });
+})();
+</script>
+<script data-polish>
+/* 沿用前一篇導讀的互動腳本，依本篇調整：只加互動，不改文章內容。不載入任何外部資源。 */
+(function(){
+  var doc = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. 導覽：閱讀進度與目前章節 */
+  var nav = document.querySelector('nav.toc');
+  var navList = nav && nav.querySelector('ul');
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+  var heads = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  var activeIdx = -1, lastY = window.scrollY, ticking = false, dock = null, dockTimer = 0;
+
+  function setActive(i){
+    if(i === activeIdx) return;
+    activeIdx = i;
+    links.forEach(function(a, k){
+      if(k === i){
+        a.setAttribute('aria-current', 'location');
+        if(navList && navList.scrollWidth > navList.clientWidth + 2){
+          navList.scrollTo({ left: a.offsetLeft - (navList.clientWidth - a.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+        } else if(navList && navList.scrollHeight > navList.clientHeight + 2){
+          var ar = a.getBoundingClientRect(), lr = navList.getBoundingClientRect();
+          navList.scrollTo({ top: navList.scrollTop + (ar.top - lr.top) - (navList.clientHeight - ar.height) / 2, behavior: reduce ? 'auto' : 'smooth' });
+        }
+      } else {
+        a.removeAttribute('aria-current');
+      }
+    });
+  }
+  function onScroll(){
+    ticking = false;
+    var y = window.scrollY;
+    var max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    if(nav) nav.style.setProperty('--read-progress', Math.min(100, Math.max(0, y / max * 100)).toFixed(2) + '%');
+    var cur = -1;
+    for(var i = 0; i < heads.length; i++){
+      if(heads[i] && heads[i].getBoundingClientRect().top <= 140) cur = i;
+    }
+    setActive(cur);
+    if(dock){
+      var up = y < lastY - 4, down = y > lastY + 4;
+      if(y < 700 || down) dock.classList.remove('is-shown');
+      else if(up){
+        dock.classList.add('is-shown');
+        window.clearTimeout(dockTimer);
+        dockTimer = window.setTimeout(function(){
+          if(!dock.matches(':hover') && !dock.contains(document.activeElement)) dock.classList.remove('is-shown');
+        }, 3200);
+      }
+    }
+    lastY = y;
+  }
+  function requestTick(){ if(!ticking){ ticking = true; window.requestAnimationFrame(onScroll); } }
+  window.addEventListener('scroll', requestTick, { passive: true });
+  window.addEventListener('resize', requestTick, { passive: true });
+
+  /* 2. 時間戳做成小膠囊；日期不折行 */
+  Array.prototype.forEach.call(document.querySelectorAll('article a[href*="youtube.com/watch"]'), function(a){
+    if(/^\d{1,2}:\d{2}(?::\d{2})?$/.test(a.textContent.trim())) a.classList.add('ts-pill');
+  });
+  (function(){
+    var scope = document.querySelector('.page');
+    if(!scope || !document.createTreeWalker) return;
+    var re = /(\d{4}-\d{2}(?:-\d{2})?)/;
+    var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, null);
+    var nodes = [], n;
+    while((n = walker.nextNode())){
+      var par = n.parentElement;
+      if(par && !par.closest('script,style,code,svg,.nowrap-date') && re.test(n.nodeValue)) nodes.push(n);
+    }
+    nodes.forEach(function(node){
+      var frag = document.createDocumentFragment();
+      node.nodeValue.split(re).forEach(function(part){
+        if(/^\d{4}-\d{2}(?:-\d{2})?$/.test(part)){
+          var s = document.createElement('span');
+          s.className = 'nowrap-date';
+          s.textContent = part;
+          frag.appendChild(s);
+        } else if(part){
+          frag.appendChild(document.createTextNode(part));
+        }
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+  })();
+
+  /* 3. 放大檢視：圖說、前後張、鎖住背景捲動 */
+  (function(){
+    var box = document.getElementById('lightbox');
+    if(!box) return;
+    var big = box.querySelector('img');
+    var closeBtn = box.querySelector('button');
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('figure img'));
+    var page = document.querySelector('.page');
+    var idx = -1;
+    if(closeBtn && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) closeBtn.textContent = '關閉';
+    var cap = document.createElement('p');
+    cap.className = 'lightbox-cap';
+    var bar = document.createElement('div');
+    bar.className = 'lightbox-nav';
+    function mk(dir, label, text){
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('data-dir', dir); b.setAttribute('aria-label', label); b.textContent = text;
+      return b;
+    }
+    var count = document.createElement('span');
+    bar.appendChild(mk('-1', '上一張圖', '←'));
+    bar.appendChild(count);
+    bar.appendChild(mk('1', '下一張圖', '→'));
+    box.appendChild(cap);
+    box.appendChild(bar);
+
+    function show(i){
+      if(!imgs.length) return;
+      idx = (i + imgs.length) % imgs.length;
+      var el = imgs[idx];
+      big.src = el.currentSrc || el.src;
+      big.alt = el.alt;
+      var fig = el.closest('figure');
+      var fc = fig && fig.querySelector('figcaption');
+      cap.textContent = fc ? fc.textContent : '';
+      count.textContent = (idx + 1) + ' / ' + imgs.length;
+    }
+    function remember(e){
+      var i = imgs.indexOf(e.target);
+      if(i === -1) return;
+      if(e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+      window.setTimeout(function(){ if(box.classList.contains('is-open')) show(i); }, 0);
+    }
+    document.addEventListener('click', remember, true);
+    document.addEventListener('keydown', remember, true);
+    bar.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-dir]') : null;
+      if(b){ e.stopPropagation(); show(idx + Number(b.getAttribute('data-dir'))); }
+    });
+    document.addEventListener('keydown', function(e){
+      if(!box.classList.contains('is-open')) return;
+      if(e.key === 'ArrowRight') show(idx + 1);
+      if(e.key === 'ArrowLeft') show(idx - 1);
+    });
+    /* Tab 在關閉、上一張、下一張三個按鈕之間循環（原本的處理只會回到關閉鈕） */
+    document.addEventListener('keydown', function(e){
+      if(e.key !== 'Tab' || !box.classList.contains('is-open')) return;
+      var f = Array.prototype.slice.call(box.querySelectorAll('button'));
+      if(!f.length) return;
+      var k = f.indexOf(document.activeElement);
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }, true);
+    if(window.MutationObserver){
+      var wasOpen = false;
+      new MutationObserver(function(){
+        var open = box.classList.contains('is-open');
+        if(open === wasOpen) return;
+        wasOpen = open;
+        doc.style.overflow = open ? 'hidden' : '';
+        if(page) page.inert = open;
+        if(nav) nav.inert = open;
+        if(open){
+          window.requestAnimationFrame(function(){ if(box.classList.contains('is-open') && closeBtn) closeBtn.focus(); });
+        } else if(idx > -1 && imgs[idx]){
+          var ae = document.activeElement;
+          if(!ae || ae === document.body || box.contains(ae)){
+            try { imgs[idx].focus({ preventScroll: true }); } catch(e){}
+          }
+        }
+      }).observe(box, { attributes: true, attributeFilter: ['class'] });
+    }
+  })();
+
+  /* 4. 「可以馬上做的事」做成可勾選清單（記錄只存在這個瀏覽器）；這一節有三組清單 */
+  (function(){
+    var h = Array.prototype.filter.call(document.querySelectorAll('article h2'), function(x){ return x.textContent.indexOf('可以馬上做') !== -1; })[0];
+    if(!h) return;
+    var lists = [], el = h.nextElementSibling;
+    while(el && el.tagName !== 'H2'){
+      if(el.matches && el.matches('ol.takeaways')) lists.push(el);
+      el = el.nextElementSibling;
+    }
+    if(!lists.length) return;
+    var key = 'valley101-agent-war-actions-v1', saved = {};
+    try { saved = JSON.parse(window.localStorage.getItem(key) || '{}') || {}; } catch(e){ saved = {}; }
+    var items = [];
+    lists.forEach(function(list){
+      list.classList.add('action-list');
+      Array.prototype.forEach.call(list.children, function(li){ items.push(li); });
+    });
+    var status = document.createElement('p');
+    status.className = 'action-status';
+    status.setAttribute('aria-live', 'polite');
+    function refresh(){
+      var done = items.filter(function(li){ return li.classList.contains('is-done'); }).length;
+      status.textContent = '已勾 ' + done + ' / ' + items.length + '。勾選記錄只存在這台裝置的瀏覽器，不會上傳。';
+    }
+    items.forEach(function(li, i){
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.id = 'act-' + i;
+      cb.checked = !!saved[i];
+      var label = document.createElement('label');
+      label.htmlFor = cb.id;
+      while(li.firstChild) label.appendChild(li.firstChild);
+      li.appendChild(cb);
+      li.appendChild(label);
+      if(cb.checked) li.classList.add('is-done');
+      cb.addEventListener('change', function(){
+        saved[i] = cb.checked;
+        li.classList.toggle('is-done', cb.checked);
+        try { window.localStorage.setItem(key, JSON.stringify(saved)); } catch(e){}
+        refresh();
+      });
+    });
+    var last = lists[lists.length - 1];
+    last.parentNode.insertBefore(status, last.nextSibling);
+    refresh();
+  })();
+
+  /* 5. 浮動工具列：播放器、譯本、回到頂部 */
+  (function(){
+    dock = document.createElement('div');
+    dock.className = 'float-dock';
+    dock.setAttribute('role', 'group');
+    dock.setAttribute('aria-label', '閱讀工具');
+    function link(href, text, title){
+      var a = document.createElement('a');
+      a.href = href; a.textContent = text; a.title = title;
+      return a;
+    }
+    dock.appendChild(link('player.html', '播放器', '中英雙語字幕同步播放器'));
+    dock.appendChild(link('translation-zh.html', '譯本', '全文繁中譯本'));
+    var top = document.createElement('button');
+    top.type = 'button';
+    top.setAttribute('aria-label', '回到頂部');
+    top.textContent = '↑';
+    top.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+    dock.appendChild(top);
+    document.body.appendChild(dock);
+    dock.addEventListener('focusin', function(){ dock.classList.add('is-shown'); });
+  })();
+
+  /* 6. 表格只在真的會左右捲動時才標示可捲動 */
+  function syncTables(){
+    Array.prototype.forEach.call(document.querySelectorAll('.table-scroll'), function(t){
+      if(t.scrollWidth > t.clientWidth + 2){
+        t.setAttribute('tabindex', '0');
+        t.setAttribute('aria-label', '表格（可左右捲動）');
+      } else {
+        t.removeAttribute('tabindex');
+        t.setAttribute('aria-label', '表格');
+      }
+    });
+  }
+  syncTables();
+  window.addEventListener('resize', syncTables, { passive: true });
+
+  /* 7. 內文圖進場（沒有 IntersectionObserver 或偏好減少動態時不啟用） */
+  if(!reduce && 'IntersectionObserver' in window){
+    var figs = Array.prototype.slice.call(document.querySelectorAll('figure.section-figure'));
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+    doc.classList.add('js-reveal');
+    figs.forEach(function(f){
+      if(f.getBoundingClientRect().top < window.innerHeight) f.classList.add('is-in');
+      else io.observe(f);
+    });
+    window.addEventListener('beforeprint', function(){ figs.forEach(function(f){ f.classList.add('is-in'); }); });
+  }
+
+  onScroll();
+})();
+
+</script>
+</body>
+</html>
